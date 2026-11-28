@@ -29,7 +29,7 @@ export type CatSlug = "bebelusi" | "haine" | "jucarii" | "carti-creativ" | "came
 
 export const categorii: { slug: CatSlug; nume: string; scurt: string; descriere: string; culoare: string; tipuri: string[]; poza: string }[] = [
   { slug: "bebelusi", nume: "Bebeluși 0–12 luni", scurt: "Bebeluși", descriere: "Body-uri moi, păturici, zornăitoare și tot ce trebuie în primul an.", culoare: "var(--color-piersica)", tipuri: ["Body-uri", "Salopete", "Căciulițe", "Botoșei", "Păturici", "Zornăitoare", "Dentiție"], poza: "body1" },
-  { slug: "haine", nume: "Haine copii 1–8 ani", scurt: "Haine", descriere: "Hăinuțe comode, din materiale plăcute, pentru joacă și pentru zile speciale.", culoare: "var(--color-cer)", tipuri: ["Tricouri", "Rochițe", "Pijamale", "Hanorace"], poza: "pulover1" },
+  { slug: "haine", nume: "Haine copii 1–8 ani", scurt: "Haine", descriere: "Hăinuțe comode, din materiale plăcute, pentru joacă și pentru zile speciale.", culoare: "var(--color-cer)", tipuri: ["Tricouri", "Rochițe", "Pijamale", "Hanorace", "Încălțăminte"], poza: "cardigan" },
   { slug: "jucarii", nume: "Jucării", scurt: "Jucării", descriere: "Pluș, lemn, cuburi și puzzle-uri care cresc odată cu cei mici.", culoare: "var(--color-unt)", tipuri: ["Pluș", "Jucării din lemn", "Cuburi", "Puzzle", "Educative", "Baie"], poza: "urs3" },
   { slug: "carti-creativ", nume: "Cărți și creativ", scurt: "Cărți", descriere: "Povești de seară, cărți cartonate și seturi pentru micii artiști.", culoare: "var(--color-salvie)", tipuri: ["Cărți ilustrate", "Cărți cartonate", "Colorat", "Plastilină"], poza: "creioane2" },
   { slug: "camera", nume: "Camera copilului", scurt: "Cameră", descriere: "Lumini calde, perne pufoase și coșuri pentru jucării.", culoare: "var(--color-cer)", tipuri: ["Lămpi de veghe", "Perne", "Depozitare", "Mobile pătuț"], poza: "lampa1" },
@@ -91,7 +91,7 @@ export const comenziExemplu = [
   { nr: "PS-22104", data: "3 septembrie 2026", total: 87.99, stare: "Returnată", produse: 2 },
 ];
 
-export const instagram = ["camera2", "urs3", "curcubeu", "body2", "patura2", "mobil"];
+export const instagram = ["rafturi", "amigurumi", "luna", "animale", "cizme", "casuta"];
 
 export const ghidMarimi = {
   bebelusi: [

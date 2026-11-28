@@ -3,10 +3,10 @@
 import sharp from "sharp";
 import fs from "node:fs";
 const src = process.argv[2];
-const skip = new Set(["iepuras", "cos1", "lemn1"]);
+const skip = new Set(["iepuras", "cos1", "lemn1", "pantofi2", "sosete2", "iepurasi", "xilofon", "cutieflori"]);
 // poziție de decupare (sharp "position") unde subiectul nu e centrat
-const pos = { urs1: "right", mobil: "left", tren: "center", camera2: "center" };
-const wide = ["camera1", "camera2", "baloane1", "carti", "cadou1", "body1", "cuburi1", "patura2"];
+const pos = { urs1: "right", mobil: "left", tren: "center", camera2: "center", luna: "left", pantofi1: "centre", cizme: "centre" };
+const wide = ["rafturi", "camera1", "camera2", "baloane1", "carti", "cadou1", "body1", "cuburi1", "patura2"];
 fs.mkdirSync("public/images", { recursive: true });
 for (const f of fs.readdirSync(src).filter((f) => f.endsWith(".jpg"))) {
   const n = f.replace(".jpg", ""); if (skip.has(n)) continue;

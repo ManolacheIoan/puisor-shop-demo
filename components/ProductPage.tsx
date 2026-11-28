@@ -10,7 +10,7 @@ import { leiS, prodUrl, varstaText } from "@/lib/util";
 import { Photo } from "./Photo";
 import { BuyBox } from "./BuyBox";
 import { Modal } from "./Modal";
-import { FavButton, Price, Stars, Tags } from "./Bits";
+import { FavButton, Price, Stars, Tags, Txt } from "./Bits";
 
 /** Galerie: săgeți, miniaturi, swipe (tragere), zoom care urmărește cursorul; Enter/click pe imagine = zoom. */
 export function Gallery({ p }: { p: Produs }) {
@@ -83,7 +83,7 @@ export function ProductInfo({ p }: { p: Produs }) {
   const [tab, setTab] = useState(0);
   const [rev, setRev] = useState(false);
   const tabs = [
-    ["Descriere", <div key="d" className="space-y-3"><p>{p.descriere}</p>{p.detalii && <ul className="list-disc space-y-1 pl-5">{p.detalii.map((d) => <li key={d}>{d.replace(/ \[(de confirmat|exemplu)\]/, "")}{/\[(de confirmat|exemplu)\]/.test(d) && <span className="tbd">{d.match(/\[(.*)\]/)![1]}</span>}</li>)}</ul>}</div>],
+    ["Descriere", <div key="d" className="space-y-3"><p><Txt>{p.descriere}</Txt></p>{p.detalii && <ul className="list-disc space-y-1 pl-5">{p.detalii.map((d) => <li key={d}>{d.replace(/ \[(de confirmat|exemplu)\]/, "")}{/\[(de confirmat|exemplu)\]/.test(d) && <span className="tbd">{d.match(/\[(.*)\]/)![1]}</span>}</li>)}</ul>}</div>],
     ["Material și îngrijire", <div key="m" className="space-y-2"><p><strong>Material:</strong> <span className="tbd">de confirmat cu producătorul</span></p><p><strong>Îngrijire:</strong> <span className="tbd">de confirmat cu producătorul</span> (instrucțiunile se găsesc pe eticheta produsului).</p><p><strong>Siguranță:</strong> informațiile despre standarde și testări <span className="tbd">de confirmat cu producătorul</span>. Folosiți jucăriile sub supravegherea unui adult.</p></div>],
     ["Livrare și retur", <div key="l" className="space-y-2"><p>Curier la adresă: {leiS(livrare.metode[0].pret)} · Easybox: {leiS(livrare.metode[1].pret)} · Gratuit peste {livrare.pragGratuit} lei <span className="tbd">exemplu</span></p><p>Livrare în 1–3 zile lucrătoare <span className="tbd">exemplu</span>.</p><p>Retur în 14 zile, pentru produse nefolosite, cu etichete. <Link href="/politica-de-retur/" className="font-extrabold underline">Politica de retur</Link></p></div>],
   ] as const;
@@ -99,7 +99,7 @@ export function ProductInfo({ p }: { p: Produs }) {
         </div>
       </div>
       <Price p={p} big />
-      <p className="text-lg text-ciocolata-2">{p.descriere}</p>
+      <p className="text-lg text-ciocolata-2"><Txt>{p.descriere}</Txt></p>
       <BuyBox p={p} onSizeGuide={p.marimi ? () => setGuide(true) : undefined} />
       <FavButton slug={p.slug} nume={p.nume} label className="h-12 rounded-full border-2 border-linie bg-white px-5 hover:border-ciocolata" />
       <ul className="grid gap-2 rounded-3xl bg-white p-4 text-sm font-bold shadow-[var(--shadow-moale)] sm:grid-cols-3">

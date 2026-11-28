@@ -23,7 +23,7 @@ for (const w of [375, 768, 1280, 1920]) {
   ok(p.url().includes("/produs/ursulet"), `Enter pe sugestie → ${new URL(p.url()).pathname}`);
   // pagina de rezultate
   await p.goto(U + "cautare/?q=pijama", { waitUntil: "networkidle" });
-  ok((await p.locator("main article").count()) === 2, "căutare „pijama” → 2");
+  ok((await p.locator("main article").count()) === 3, "căutare „pijama” → 3");
   // categorie + filtre
   await p.goto(U + "categorie/jucarii/", { waitUntil: "networkidle" });
   const cnt = async () => Number(await p.locator('[aria-live="polite"] strong').first().innerText());
@@ -32,7 +32,7 @@ for (const w of [375, 768, 1280, 1920]) {
   const scope = p.locator(w < 1024 ? "#filtre-mobil" : 'aside[aria-label="Filtre"]');
   await scope.locator('label:has-text("Doar reduceri") input').check(); await p.waitForTimeout(300);
   const n1 = await cnt();
-  ok(n0 === 11 && n1 === 2, `jucării ${n0} → doar reduceri ${n1}`);
+  ok(n0 === 18 && n1 === 3, `jucării ${n0} → doar reduceri ${n1}`);
   await scope.locator('label:has-text("Doar reduceri") input').uncheck();
   await scope.locator('input[type=range]').fill("60"); await p.waitForTimeout(300);
   ok((await cnt()) === 2, `preț ≤ 60 lei → ${await cnt()}`);
@@ -122,7 +122,7 @@ for (const w of [375, 768, 1280, 1920]) {
   await ctx.close();
 }
 const sm = await (await fetch(U + "sitemap.xml")).text();
-ok((sm.match(/\/produs\//g) ?? []).length === 42, `sitemap: ${(sm.match(/\/produs\//g) ?? []).length} produse`);
+ok((sm.match(/\/produs\//g) ?? []).length === 59, `sitemap: ${(sm.match(/\/produs\//g) ?? []).length} produse`);
 for (const f of ["robots.txt", "og.jpg", "icon.svg", "apple-icon.png"]) { const r = await fetch(U + f); ok(r.ok, `/${f} ${r.status}`); }
 console.log(`\n${fails ? fails + " PROBLEME" : "TOTUL OK"}`);
 await b.close(); process.exit(fails ? 1 : 0);

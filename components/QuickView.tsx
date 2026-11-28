@@ -4,7 +4,7 @@ import { getProdus, varstaText } from "@/lib/util";
 import { Modal } from "./Modal";
 import { Photo } from "./Photo";
 import { BuyBox } from "./BuyBox";
-import { Price, Tags } from "./Bits";
+import { Price, Tags, Txt } from "./Bits";
 
 export function QuickView() {
   const { quick, setQuick } = useUI();
@@ -19,7 +19,7 @@ export function QuickView() {
             <h3 className="h-display text-2xl">{p.nume}</h3>
             <p className="text-sm font-bold text-muted">Vârstă recomandată: {varstaText(p)}</p>
             <Price p={p} big />
-            <p className="text-ciocolata-2">{p.descriere}</p>
+            <p className="text-ciocolata-2"><Txt>{p.descriere}</Txt></p>
             <BuyBox p={p} compact onAdded={() => setTimeout(() => setQuick(null), 700)} />
           </div>
         </div>

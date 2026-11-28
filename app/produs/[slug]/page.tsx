@@ -16,7 +16,7 @@ const ogImg = (slug: string) => (fs.existsSync(`public/og/${slug}.jpg`) ? `og/${
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const p = getProdus((await params).slug)!;
   const t = `${p.nume} — ${leiS(p.pret)}`;
-  const d = `${p.descriere} Vârstă recomandată: ${p.varsta.length > 4 ? "toate vârstele" : getCat(p.cat).scurt.toLowerCase()}. Livrare în toată țara. Produs-exemplu, magazin demonstrativ.`.slice(0, 160);
+  const d = `${p.descriere.replace(/\s?\[[^\]]+\]/g, "")} Vârstă recomandată: ${p.varsta.length > 4 ? "toate vârstele" : getCat(p.cat).scurt.toLowerCase()}. Livrare în toată țara. Produs-exemplu, magazin demonstrativ.`.slice(0, 160);
   return { title: t, description: d, alternates: { canonical: prodUrl(p).slice(1) }, openGraph: og(t, d, prodUrl(p).slice(1), ogImg(p.slug), p.nume) };
 }
 
@@ -27,7 +27,7 @@ export default async function Page({ params }: P) {
   const imp = (impreuna[p.slug]?.map(getProdus).filter(Boolean) as typeof produse) ?? [];
   const together = imp.length ? imp : produse.filter((x) => x.cat !== p.cat && !x.marimi && x.varsta.some((v) => p.varsta.includes(v)) && x.tip !== "Carduri cadou").sort((a, b) => b.popularitate - a.popularitate).slice(0, 2);
   const ld = {
-    "@context": "https://schema.org", "@type": "Product", name: p.nume, description: p.descriere, sku: p.slug, category: c.nume,
+    "@context": "https://schema.org", "@type": "Product", name: p.nume, description: p.descriere.replace(/\s?\[[^\]]+\]/g, ""), sku: p.slug, category: c.nume,
     image: p.poze.filter((x) => !x.startsWith("art:")).map((x) => SITE_URL + img(x).replace(process.env.NEXT_PUBLIC_BASE_PATH ?? "", "")),
     brand: { "@type": "Brand", name: "Puișor (demo)" },
     offers: { "@type": "Offer", url: SITE_URL + prodUrl(p), priceCurrency: "RON", price: p.pret.toFixed(2), availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition", seller: { "@type": "Organization", name: "Puișor (firmă fictivă)" } },

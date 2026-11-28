@@ -56,3 +56,9 @@ export function Stars({ big = false }: { big?: boolean }) {
     </span>
   );
 }
+
+/** Text cu marcaje „[exemplu]” / „[de confirmat…]” afișate ca etichetă punctată. */
+export function Txt({ children }: { children: string }) {
+  const parts = children.split(/\s?\[([^\]]+)\]/);
+  return <>{parts.map((x, i) => (i % 2 ? <span key={i} className="tbd">{x}</span> : x))}</>;
+}

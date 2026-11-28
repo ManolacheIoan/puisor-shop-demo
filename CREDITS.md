@@ -42,5 +42,27 @@ Fotografiile sunt ilustrative: **nu** arată produse reale ale firmei Puișor (f
 | baloane1 | Rodrigo Rodrigues | https://unsplash.com/photos/YrJ2GOayvUA |
 | baloane2 | Diya Pokharel | https://unsplash.com/photos/EOebHxC4DaA |
 | curcubeu | Max Di Capua | https://unsplash.com/photos/7pmdVjyv2ac |
+| rafturi | jackson kondili | https://unsplash.com/photos/x5VhI538fII |
+| raft2 | jackson kondili | https://unsplash.com/photos/wFHaSqNxHm4 |
+| sosete1 | Christian Fickinger | https://unsplash.com/photos/MDIGo4Ez-0g |
+| asternut | Corina Rainer | https://unsplash.com/photos/-XzB3F-QXDk |
+| cardigan | Andreas Eriksson | https://unsplash.com/photos/MvulYlZRyFI |
+| pulover3 | Yuliia Pakhomova | https://unsplash.com/photos/XZsx7yNN_cw |
+| pantofi1 | Janko Ferlič | https://unsplash.com/photos/jjDqU0P0-SM |
+| cizme | Joe Lee | https://unsplash.com/photos/u9CCF4MYZLE |
+| iepuras2 | Paulo Almeida | https://unsplash.com/photos/Qw8yTZVguQU |
+| amigurumi | Liana S | https://unsplash.com/photos/Ql1pIperTYo |
+| cosiepurasi | Song Chen | https://unsplash.com/photos/efF-6Noo2Ok |
+| vagon | Marie Proročenko | https://unsplash.com/photos/JKQ89ZZcRH4 |
+| casuta | Luis Olmos | https://unsplash.com/photos/xvy8BBcDHwI |
+| mobilier | Ludek Pytloun | https://unsplash.com/photos/mzX0fvPD_A8 |
+| animale | Tokyo Kohaku | https://unsplash.com/photos/xHJMXqMS_-g |
+| domino | Tokyo Kohaku | https://unsplash.com/photos/Wkm1kE2YOLs |
+| cartijucarii | Jason Leung | https://unsplash.com/photos/Ukp07LmMi-k |
+| luna | Kailun Zhang | https://unsplash.com/photos/yIh-_bxBlgs |
+| decor | Justin Simmonds | https://unsplash.com/photos/J6H8G9jCXVc |
+| funda | Rod Long | https://unsplash.com/photos/-Bja71Fcs3M |
 
-Descărcate de pe `images.unsplash.com/photo-…` la 2000 px. Respinse: o jucărie de pluș care seamănă cu un personaj de marcă, un body cu text imprimat și o poză cu copii.
+Licența pozelor adăugate în runda a doua (de la rafturi la funda) a fost confirmată pe pagina fiecărei poze.
+
+Descărcate de pe `images.unsplash.com/photo-…` la 2000 px. Respinse: o jucărie de pluș care seamănă cu un personaj de marcă, un body cu text imprimat și o poză cu copii; în runda a doua: pantofi care seamănă cu o marcă cunoscută, șosete cu text imprimat, un raft de magazin cu etichetă de preț, un xilofon de adulți și o cutie dublură.
