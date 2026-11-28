@@ -34,7 +34,7 @@ export function FavButton({ slug, nume, className = "", label = false }: { slug:
   return (
     <button type="button" aria-pressed={on} aria-label={label ? undefined : on ? `Scoate ${nume} de la favorite` : `Adaugă ${nume} la favorite`}
       onClick={() => { toggle(slug); ping(on ? "Scos de la favorite" : "Adăugat la favorite"); }}
-      className={`relative grid place-items-center ${className}`}>
+      className={`relative ${label ? "inline-flex items-center" : "grid place-items-center"} ${className}`}>
       <span className="relative grid h-6 w-6 place-items-center">
         <Heart className="absolute h-6 w-6" strokeWidth={2.2} aria-hidden="true" />
         <AnimatePresence>{on && (

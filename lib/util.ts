@@ -19,11 +19,14 @@ export const catUrl = (c: CatSlug) => `/categorie/${c}/`;
 export const getProdus = (slug: string) => produse.find((p) => p.slug === slug);
 export const getCat = (slug: CatSlug) => categorii.find((c) => c.slug === slug)!;
 export const reducere = (p: Produs) => (p.pretVechi ? Math.round((1 - p.pret / p.pretVechi) * 100) : 0);
+const LUNI: Record<string, [number, number]> = { "0-6l": [0, 6], "6-12l": [6, 12], "1-3a": [12, 36], "3-5a": [36, 60], "5-8a": [60, 96] };
+/** ex. „0–12 luni”, „6 luni – 3 ani”, „1–5 ani” */
 export const varstaText = (p: Produs) => {
-  const v = varste.filter((x) => p.varsta.includes(x.id));
-  if (v.length === varste.length) return "Toate vârstele";
-  const first = v[0].nume.split("–")[0], last = v[v.length - 1].nume;
-  return v.length === 1 ? v[0].nume : `${first}${last.includes("ani") && !v[0].nume.includes("ani") ? " luni" : ""} – ${last}`;
+  if (p.varsta.length === varste.length) return "Toate vârstele";
+  const s = Math.min(...p.varsta.map((v) => LUNI[v][0])), e = Math.max(...p.varsta.map((v) => LUNI[v][1]));
+  if (e <= 12) return `${s}–${e} luni`;
+  if (s < 12) return `${s} luni – ${e / 12} ani`;
+  return `${s / 12}–${e / 12} ani`;
 };
 /** elimină diacriticele pentru căutare */
 export const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
