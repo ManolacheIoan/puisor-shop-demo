@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fredoka, Nunito } from "next/font/google";
+import { Baloo_2, Nunito } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { SITE_URL, og } from "@/lib/util";
@@ -10,7 +10,7 @@ import { CartDrawer } from "@/components/Cart";
 import { QuickView } from "@/components/QuickView";
 
 const nunito = Nunito({ subsets: ["latin", "latin-ext"], variable: "--font-nunito", display: "swap" });
-const fredoka = Fredoka({ subsets: ["latin", "latin-ext"], weight: ["500", "600"], variable: "--font-fredoka", display: "swap" });
+const fredoka = Baloo_2({ subsets: ["latin", "latin-ext"], weight: ["500", "600", "700"], variable: "--font-fredoka", display: "swap" });
 
 const title = "Puișor — jucării, hăinuțe și cadouri pentru cei mici (demo)";
 const description = "Magazin online demonstrativ pentru bebeluși și copii: jucării din lemn și pluș, haine, cărți, camera copilului și cutii cadou. Firmă fictivă.";
