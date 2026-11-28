@@ -62,8 +62,8 @@ function Filters({ base, f, set, maxPret, idp }: { base: Produs[]; f: F; set: (f
   );
 }
 
-function Inner({ cat, title, intro }: { cat?: CatSlug; title: string; intro?: string }) {
-  const sp = useSearchParams();
+type Props = { cat?: CatSlug; title: string; intro?: string };
+function Inner({ cat, title, intro, sp }: Props & { sp: URLSearchParams | ReturnType<typeof useSearchParams> }) {
   const q = sp.get("q") ?? "";
   const base = useMemo(() => (q ? cauta(q) : produse.filter((p) => !cat || p.cat === cat)), [q, cat]);
   const maxPret = Math.max(50, Math.ceil(Math.max(...produse.map((p) => p.pret)) / 10) * 10);
@@ -125,6 +125,7 @@ function Inner({ cat, title, intro }: { cat?: CatSlug; title: string; intro?: st
               <button type="button" className="px-2 text-sm font-extrabold underline" onClick={reset}>Șterge toate filtrele</button>
             </div>
           )}
+          <h2 className="sr-only">Produse</h2>
           {list.length ? (
             <>
               <Grid items={list.slice(0, n)} priority={2} />
@@ -154,6 +155,9 @@ function Inner({ cat, title, intro }: { cat?: CatSlug; title: string; intro?: st
   );
 }
 
-export function Browser(props: { cat?: CatSlug; title: string; intro?: string }) {
-  return <Suspense fallback={<div className="wrap min-h-[60vh]"><h1 className="h-display text-[2.2rem] md:text-5xl">{props.title}</h1></div>}><Inner {...props} /></Suspense>;
+function WithParams(props: Props) { const sp = useSearchParams(); return <Inner {...props} sp={sp} />; }
+const EMPTY = new URLSearchParams();
+/** Fallback-ul static (exportat în HTML) e chiar lista implicită, ca produsele să apară fără să aștepte JS. */
+export function Browser(props: Props) {
+  return <Suspense fallback={<Inner {...props} sp={EMPTY} />}><WithParams {...props} /></Suspense>;
 }

@@ -1,9 +1,12 @@
+import { preload } from "react-dom";
+import { srcSet, img } from "@/lib/util";
 import { produse } from "@/content/products";
 import { AgeShop, Benefits, Deals, GiftBanner, GiftFinder, Hero, InstaGrid, Newsletter, SectionHead } from "@/components/Home";
 import { Grid } from "@/components/ProductCard";
 import { CatCircles } from "@/components/CatCircles";
 
 export default function Home() {
+  preload(img("camera2"), { as: "image", imageSrcSet: srcSet("camera2"), imageSizes: "(min-width:768px) 560px, 92vw", fetchPriority: "high" });
   const noi = [...produse].sort((a, b) => b.adaugat.localeCompare(a.adaugat)).slice(0, 8);
   const best = produse.filter((p) => p.etichete.includes("bestseller")).sort((a, b) => b.popularitate - a.popularitate).slice(0, 4);
   return (

@@ -1,0 +1,46 @@
+# Surse imagini
+
+Toate fotografiile sunt de pe **Unsplash**, sub [Unsplash License](https://unsplash.com/license) (uz comercial gratuit, atribuirea nu e obligatorie, dar o facem). Licența fiecărei poze a fost verificată pe pagina ei sau în lista de căutare cu filtrul „Free”. **Verifică din nou pagina fiecărei poze înainte de o folosire reală.**
+
+Fotografiile sunt ilustrative: **nu** arată produse reale ale firmei Puișor (fictivă). Prelucrare (`scripts/images.mjs`): decupare pătrată 400/800 px (plus 16:10 pentru bannere), corecție caldă unitară, export WebP. Produsele fără poză potrivită folosesc ilustrații line-art proprii (`components/Art.tsx`).
+
+| Fișier | Autor | Sursă |
+|---|---|---|
+| body1 | Mediamodifier | https://unsplash.com/photos/fdPlZXc-ZwU |
+| body2 | Mediamodifier | https://unsplash.com/photos/tzX4q7oJlxc |
+| caciula1 | la crafter | https://unsplash.com/photos/8cnlBUUWDFU |
+| caciula2 | Maria Kovalets | https://unsplash.com/photos/S-zDTLq_rqc |
+| patura1 | Ashlee Marie | https://unsplash.com/photos/DweYOm78-so |
+| patura2 | Ashlee Marie | https://unsplash.com/photos/QBT5SNEeAak |
+| zornaitoare | Spencer Liao | https://unsplash.com/photos/DDeqo-ajXgQ |
+| hainute | pure julia | https://unsplash.com/photos/KDCEo6UUM1M |
+| pulover1 | Shelter | https://unsplash.com/photos/xEraWP_ZRGU |
+| pulover2 | Yuliia Pakhomova | https://unsplash.com/photos/Q3sSWcecaCM |
+| urs1 | Barrett Ward | https://unsplash.com/photos/1qQx3LHaYGg |
+| urs2 | Yaqing Wei | https://unsplash.com/photos/TT8oJU0j4dk |
+| urs3 | Chloe | https://unsplash.com/photos/bDlIr4OCqS0 |
+| cuburi1 | Jason Leung | https://unsplash.com/photos/DJSJVSTOHp0 |
+| cuburi2 | Susan Holt Simpson | https://unsplash.com/photos/GQ327RPuxhI |
+| sortator | Angie Dutton | https://unsplash.com/photos/E1shiIGT8Oo |
+| tren | Mike Bergmann | https://unsplash.com/photos/1Tt0imvuIxs |
+| elefanti | Geoff Oliver | https://unsplash.com/photos/YW9ZuaImMR8 |
+| carti | Jason Leung | https://unsplash.com/photos/TFEgiqxlhMA |
+| puzzle | Hans Tilstra | https://unsplash.com/photos/sqW9O63nrC0 |
+| rata1 | Timothy Dykes | https://unsplash.com/photos/LhqLdDPcSV8 |
+| rata2 | Susan Weber | https://unsplash.com/photos/cj0Bo3jvYNE |
+| creioane1 | Aisling Tempany | https://unsplash.com/photos/2BSKhC5HhRM |
+| creioane2 | Jess Bailey | https://unsplash.com/photos/l3N9Q27zULw |
+| plastilina | Julietta Watson | https://unsplash.com/photos/1VT2qoBtc-k |
+| lampa1 | Seiar Chapukh | https://unsplash.com/photos/xwvlXfIhdIw |
+| lampa2 | Oscar De La Lanza | https://unsplash.com/photos/8GQbXy1o9tc |
+| mobil | Jametlene Reskp | https://unsplash.com/photos/0bgvGkhv_NY |
+| camera1 | Alexander Mass | https://unsplash.com/photos/iQhjvXqpZHQ |
+| camera2 | Shoham Avisrur | https://unsplash.com/photos/eduj068XcSo |
+| cos2 | Sohail Asim | https://unsplash.com/photos/ftj5cJbA2UY |
+| cadou1 | Rod Long | https://unsplash.com/photos/enbUAuswRF8 |
+| cadou2 | Md Ishak Rahman | https://unsplash.com/photos/tnFxBjLfK84 |
+| baloane1 | Rodrigo Rodrigues | https://unsplash.com/photos/YrJ2GOayvUA |
+| baloane2 | Diya Pokharel | https://unsplash.com/photos/EOebHxC4DaA |
+| curcubeu | Max Di Capua | https://unsplash.com/photos/7pmdVjyv2ac |
+
+Descărcate de pe `images.unsplash.com/photo-…` la 2000 px. Respinse: o jucărie de pluș care seamănă cu un personaj de marcă, un body cu text imprimat și o poză cu copii.

@@ -8,12 +8,12 @@ import { useShop, useUI } from "@/lib/store";
 import { Photo } from "./Photo";
 import { FavButton, Price, Tags } from "./Bits";
 
-export function ProductCard({ p, i = 0, priority = false }: { p: Produs; i?: number; priority?: boolean }) {
+export function ProductCard({ p, i = 0, priority = false, still = false }: { p: Produs; i?: number; priority?: boolean; still?: boolean }) {
   const { setQuick, ping } = useUI();
   const adauga = useShop((s) => s.adauga);
   const needsOptions = !!p.marimi;
   return (
-    <m.article initial={{ opacity: 0, y: 26, scale: .97 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, margin: "0px 0px -40px 0px" }}
+    <m.article initial={still ? false : { opacity: 0, y: 26, scale: .97 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, margin: "0px 0px -40px 0px" }}
       transition={{ type: "spring", stiffness: 260, damping: 18, delay: (i % 4) * 0.06 }}
       className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-[var(--shadow-moale)] transition-shadow duration-300 hover:shadow-[0_22px_40px_-18px_rgb(61_44_42/.35)]">
       <div className="relative aspect-square overflow-hidden">
@@ -50,7 +50,7 @@ export function ProductCard({ p, i = 0, priority = false }: { p: Produs; i?: num
 export function Grid({ items, priority = 0 }: { items: Produs[]; priority?: number }) {
   return (
     <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-      {items.map((p, i) => <li key={p.slug}><ProductCard p={p} i={i} priority={i < priority} /></li>)}
+      {items.map((p, i) => <li key={p.slug}><ProductCard p={p} i={i} priority={i < priority} still={i < priority * 2} /></li>)}
     </ul>
   );
 }
