@@ -62,7 +62,15 @@ Fotografiile sunt ilustrative: **nu** arată produse reale ale firmei Puișor (f
 | luna | Kailun Zhang | https://unsplash.com/photos/yIh-_bxBlgs |
 | decor | Justin Simmonds | https://unsplash.com/photos/J6H8G9jCXVc |
 | funda | Rod Long | https://unsplash.com/photos/-Bja71Fcs3M |
+| tricou1 | mockupbee | https://unsplash.com/photos/4rUYuwJ2vGw |
+| tricou2 | tian dayong | https://unsplash.com/photos/CztYfHeb_Ow |
+| rochita1 | Tatyana M | https://unsplash.com/photos/W3qAtOAxHWo |
+| pijama1 | Uby Yanes | https://unsplash.com/photos/Cbe9I1QDxJo |
+| pijama2 | charlesdeluvio | https://unsplash.com/photos/iOSx4KDfYmA |
+| salopeta1 | jackson kondili | https://unsplash.com/photos/5juo633uIEc |
+| perna1 | João Emanuel | https://unsplash.com/photos/NvfwIN43ZPU |
+| plic1 | Siora Photography | https://unsplash.com/photos/AURzUUZQnWA |
 
 Licența pozelor adăugate în runda a doua (de la rafturi la funda) a fost confirmată pe pagina fiecărei poze.
 
-Descărcate de pe `images.unsplash.com/photo-…` la 2000 px. Respinse: o jucărie de pluș care seamănă cu un personaj de marcă, un body cu text imprimat și o poză cu copii; în runda a doua: pantofi care seamănă cu o marcă cunoscută, șosete cu text imprimat, un raft de magazin cu etichetă de preț, un xilofon de adulți și o cutie dublură.
+Descărcate de pe `images.unsplash.com/photo-…` la 2000 px. Respinse: o jucărie de pluș care seamănă cu un personaj de marcă, un body cu text imprimat și o poză cu copii; în runda a doua: pantofi care seamănă cu o marcă cunoscută, șosete cu text imprimat, un raft de magazin cu etichetă de preț, un xilofon de adulți și o cutie dublură; în runda a treia: o carte cu marcă vizibilă, un set cu ambalaj de parfum de marcă. Pozele din runda a treia provin din căutări cu filtrul „Free” (fără Unsplash+); rochița a fost decupată ca să nu apară textul de pe perete.

@@ -17,9 +17,9 @@ export function Logo({ className = "" }: { className?: string }) {
   return (
     <Link href="/" className={`flex items-center gap-2 rounded-2xl ${className}`} aria-label="Puișor — pagina principală">
       <Chick className="h-10 w-10 shrink-0 md:h-11 md:w-11" />
-      <span className="leading-none">
-        <span className="block font-display text-[1.55rem] font-semibold tracking-tight md:text-[1.7rem]">Puișor</span>
-        <span className="hidden text-[11px] font-bold tracking-wide text-muted sm:block">pentru cei mici</span>
+      <span className="flex flex-col">
+        <span className="block font-display text-[1.55rem] font-semibold leading-[1.15] tracking-tight md:text-[1.7rem]">Puișor</span>
+        <span className="hidden pt-0.5 text-[11px] font-bold leading-none tracking-wide text-muted sm:block">pentru cei mici</span>
       </span>
     </Link>
   );

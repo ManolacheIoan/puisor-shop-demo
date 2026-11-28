@@ -130,7 +130,7 @@ export function GiftFinder() {
     return ok.sort((a, b2) => Number(b2.etichete.includes("cadou")) - Number(a.etichete.includes("cadou")) || b2.popularitate - a.popularitate).slice(0, 8);
   }, [q, step]);
   const qs = [
-    { t: "Pentru cine e cadoul?", key: "pentru" as const, opts: [["bebe", "Un bebeluș"], ["fete", "O fetiță"], ["baieti", "Un băiețel"], ["toti", "Nu contează"]] },
+    { t: "Pentru cine e cadoul?", key: "pentru" as const, opts: [["bebe", "Un bebeluș"], ["fete", "O fetiță"], ["baieti", "Un băiețel"]] },
     { t: "Ce vârstă are?", key: "varsta" as const, opts: (q.pentru === "bebe" ? varste.slice(0, 2) : varste).map((v) => [v.id, v.nume]) },
     { t: "Ce buget ai?", key: "buget" as const, opts: bugete.map((b) => [b[0], b[1]]) },
   ];
