@@ -32,10 +32,10 @@ for (const w of [375, 768, 1280, 1920]) {
   const scope = p.locator(w < 1024 ? "#filtre-mobil" : 'aside[aria-label="Filtre"]');
   await scope.locator('label:has-text("Doar reduceri") input').check(); await p.waitForTimeout(300);
   const n1 = await cnt();
-  ok(n0 === 18 && n1 === 3, `jucării ${n0} → doar reduceri ${n1}`);
+  ok(n0 === 27 && n1 === 3, `jucării ${n0} → doar reduceri ${n1}`);
   await scope.locator('label:has-text("Doar reduceri") input').uncheck();
   await scope.locator('input[type=range]').fill("60"); await p.waitForTimeout(300);
-  ok((await cnt()) === 2, `preț ≤ 60 lei → ${await cnt()}`);
+  ok((await cnt()) === 3, `preț ≤ 60 lei → ${await cnt()}`);
   if (w < 1024) { await p.keyboard.press("Escape"); await p.waitForTimeout(300); ok(!(await p.locator("#filtre-mobil").isVisible()), "Esc închide filtrele"); await p.click('button:has-text("Filtre")'); await p.waitForTimeout(300); }
   await scope.locator('button:has-text("Resetează")').click(); await p.waitForTimeout(200);
   if (w < 1024) { await p.keyboard.press("Escape"); await p.waitForTimeout(300); }
@@ -55,7 +55,7 @@ for (const w of [375, 768, 1280, 1920]) {
   }
   // produs: mărime obligatorie, cadou, coș
   await p.goto(U + "produs/body-bumbac-steluta/", { waitUntil: "networkidle" });
-  ok((await p.title()).includes("Body din bumbac Steluță"), "titlu produs");
+  ok((await p.title()).includes("Body din bumbac cu mânecă scurtă"), "titlu produs");
   const ld = await p.$$eval('script[type="application/ld+json"]', (xs) => xs.map((x) => JSON.parse(x.textContent)));
   ok(ld.some((x) => x["@type"] === "Product" && x.offers.price === "49.00") && ld.some((x) => x["@type"] === "Store") && ld.some((x) => x["@type"] === "BreadcrumbList"), "schema Store + Product/Offer + Breadcrumb");
   ok((await p.getAttribute('meta[property="og:image"]', "content")).includes("og/body-bumbac-steluta.jpg"), "OG cu poza produsului");
@@ -122,7 +122,7 @@ for (const w of [375, 768, 1280, 1920]) {
   await ctx.close();
 }
 const sm = await (await fetch(U + "sitemap.xml")).text();
-ok((sm.match(/\/produs\//g) ?? []).length === 59, `sitemap: ${(sm.match(/\/produs\//g) ?? []).length} produse`);
+ok((sm.match(/\/produs\//g) ?? []).length === 72, `sitemap: ${(sm.match(/\/produs\//g) ?? []).length} produse`);
 for (const f of ["robots.txt", "og.jpg", "icon.svg", "apple-icon.png"]) { const r = await fetch(U + f); ok(r.ok, `/${f} ${r.status}`); }
 console.log(`\n${fails ? fails + " PROBLEME" : "TOTUL OK"}`);
 await b.close(); process.exit(fails ? 1 : 0);

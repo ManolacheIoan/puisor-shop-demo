@@ -32,7 +32,7 @@ export const categorii: { slug: CatSlug; nume: string; scurt: string; descriere:
   { slug: "haine", nume: "Haine copii 1–8 ani", scurt: "Haine", descriere: "Hăinuțe comode, din materiale plăcute, pentru joacă și pentru zile speciale.", culoare: "var(--color-cer)", tipuri: ["Tricouri", "Rochițe", "Pijamale", "Hanorace", "Încălțăminte"], poza: "cardigan" },
   { slug: "jucarii", nume: "Jucării", scurt: "Jucării", descriere: "Pluș, lemn, cuburi și puzzle-uri care cresc odată cu cei mici.", culoare: "var(--color-unt)", tipuri: ["Pluș", "Jucării din lemn", "Cuburi", "Puzzle", "Educative", "Baie"], poza: "urs3" },
   { slug: "carti-creativ", nume: "Cărți și creativ", scurt: "Cărți", descriere: "Povești de seară, cărți cartonate și seturi pentru micii artiști.", culoare: "var(--color-salvie)", tipuri: ["Cărți ilustrate", "Cărți cartonate", "Colorat", "Plastilină"], poza: "creioane2" },
-  { slug: "camera", nume: "Camera copilului", scurt: "Cameră", descriere: "Lumini calde, perne pufoase și coșuri pentru jucării.", culoare: "var(--color-cer)", tipuri: ["Lămpi de veghe", "Perne", "Depozitare", "Mobile pătuț"], poza: "lampa1" },
+  { slug: "camera", nume: "Camera copilului", scurt: "Cameră", descriere: "Lumini calde, perne pufoase și coșuri pentru jucării.", culoare: "var(--color-cer)", tipuri: ["Lămpi de veghe", "Perne", "Depozitare", "Mobile pătuț", "Corturi de joacă"], poza: "lampa1" },
   { slug: "cadouri", nume: "Cadouri", scurt: "Cadouri", descriere: "Cutii cadou gata făcute și carduri cadou. Le ambalăm noi, frumos.", culoare: "var(--color-piersica)", tipuri: ["Cutii cadou", "Carduri cadou"], poza: "cadou1" },
 ];
 

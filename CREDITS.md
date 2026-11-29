@@ -70,7 +70,22 @@ Fotografiile sunt ilustrative: **nu** arată produse reale ale firmei Puișor (f
 | salopeta1 | jackson kondili | https://unsplash.com/photos/5juo633uIEc |
 | perna1 | João Emanuel | https://unsplash.com/photos/NvfwIN43ZPU |
 | plic1 | Siora Photography | https://unsplash.com/photos/AURzUUZQnWA |
+| colorat1 | Alexander Mass | https://unsplash.com/photos/wuiJVw6H6Qs |
+| cerate | Townsend Walton | https://unsplash.com/photos/1rcbDFJnLLM |
+| papusi | Mavi Atlas | https://unsplash.com/photos/92bwSf5NecY |
+| masina | Nguyen Bui | https://unsplash.com/photos/qbc-SpL9S3g |
+| xilofon1 | Le Tia | https://unsplash.com/photos/9De-3zM8VY8 |
+| cort1 | Lisa Anna | https://unsplash.com/photos/oiHiKnCg0Ac |
+| cort2 | gladys rovetta | https://unsplash.com/photos/AhRr3Mo0a_0 |
+| cal1 | Georgii Eletskikh | https://unsplash.com/photos/IM536k4QvVI |
+| cal2 | Kristof Zerbe | https://unsplash.com/photos/4BuNQT3IS_Y |
+| ceai | Erik Mclean | https://unsplash.com/photos/Vyj4-By17yg |
+| elefant | Majid Ghahravi Zade | https://unsplash.com/photos/TgGxjBRwl88 |
+| iepalb | E. Vitka | https://unsplash.com/photos/5tbFWFbM72A |
+| iepros | Andrej Bajusic | https://unsplash.com/photos/qRrQLZ5-Rp0 |
+| ursaviator | Barrett Ward | https://unsplash.com/photos/1qQx3LHaYGg |
+| zornaitori | Eric Prouzet | https://unsplash.com/photos/5PkMxH1wh24 |
 
 Licența pozelor adăugate în runda a doua (de la rafturi la funda) a fost confirmată pe pagina fiecărei poze.
 
-Descărcate de pe `images.unsplash.com/photo-…` la 2000 px. Respinse: o jucărie de pluș care seamănă cu un personaj de marcă, un body cu text imprimat și o poză cu copii; în runda a doua: pantofi care seamănă cu o marcă cunoscută, șosete cu text imprimat, un raft de magazin cu etichetă de preț, un xilofon de adulți și o cutie dublură; în runda a treia: o carte cu marcă vizibilă, un set cu ambalaj de parfum de marcă. Pozele din runda a treia provin din căutări cu filtrul „Free” (fără Unsplash+); rochița a fost decupată ca să nu apară textul de pe perete.
+Descărcate de pe `images.unsplash.com/photo-…` la 2000 px. Respinse: o jucărie de pluș care seamănă cu un personaj de marcă, un body cu text imprimat și o poză cu copii; în runda a doua: pantofi care seamănă cu o marcă cunoscută, șosete cu text imprimat, un raft de magazin cu etichetă de preț, un xilofon de adulți și o cutie dublură; în runda a treia: o carte cu marcă vizibilă, un set cu ambalaj de parfum de marcă; în runda a patra: o carte de colorat cu personaje de desene animate, o casă de păpuși care seamănă cu un produs de marcă, un elefant de pluș cu etichetă lizibilă. Pozele din runda a treia provin din căutări cu filtrul „Free” (fără Unsplash+); rochița a fost decupată ca să nu apară textul de pe perete.
