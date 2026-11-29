@@ -2,9 +2,9 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { m, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, ZoomIn, Plus, ShoppingBag, Truck, RotateCcw, ShieldCheck } from "lucide-react";
+import { ChevronLeft, ChevronRight, ZoomIn, Plus, ShoppingBag, Store, RotateCcw, ShieldCheck } from "lucide-react";
 import type { Produs } from "@/content/products";
-import { ghidMarimi, livrare } from "@/content/site";
+import { ghidMarimi } from "@/content/site";
 import { useShop, useUI } from "@/lib/store";
 import { leiS, prodUrl, varstaText } from "@/lib/util";
 import { Photo } from "./Photo";
@@ -85,7 +85,7 @@ export function ProductInfo({ p }: { p: Produs }) {
   const tabs = [
     ["Descriere", <div key="d" className="space-y-3"><p><Txt>{p.descriere}</Txt></p>{p.detalii && <ul className="list-disc space-y-1 pl-5">{p.detalii.map((d) => <li key={d}>{d.replace(/ \[(de confirmat|exemplu)\]/, "")}{/\[(de confirmat|exemplu)\]/.test(d) && <span className="tbd">{d.match(/\[(.*)\]/)![1]}</span>}</li>)}</ul>}</div>],
     ["Material și îngrijire", <div key="m" className="space-y-2"><p><strong>Material:</strong> <span className="tbd">de confirmat cu producătorul</span></p><p><strong>Îngrijire:</strong> <span className="tbd">de confirmat cu producătorul</span> (instrucțiunile se găsesc pe eticheta produsului).</p><p><strong>Siguranță:</strong> informațiile despre standarde și testări <span className="tbd">de confirmat cu producătorul</span>. Folosiți jucăriile sub supravegherea unui adult.</p></div>],
-    ["Livrare și retur", <div key="l" className="space-y-2"><p>Curier la adresă: {leiS(livrare.metode[0].pret)} · Easybox: {leiS(livrare.metode[1].pret)} · Gratuit peste {livrare.pragGratuit} lei <span className="tbd">exemplu</span></p><p>Livrare în 1–3 zile lucrătoare <span className="tbd">exemplu</span>.</p><p>Retur în 14 zile, pentru produse nefolosite, cu etichete. <Link href="/politica-de-retur/" className="font-extrabold underline">Politica de retur</Link></p></div>],
+    ["Rezervare și retur", <div key="l" className="space-y-2"><p>Rezervi online și ridici din magazinul nostru din Tecuci. Îți păstrăm produsul 3 zile <span className="tbd">exemplu</span>.</p><p>Plătești în magazin, numerar sau cu cardul <span className="tbd">exemplu</span>.</p><p>Retur în 14 zile, pentru produse nefolosite, cu etichete. <Link href="/politica-de-retur/" className="font-extrabold underline">Politica de retur</Link></p></div>],
   ] as const;
   return (
     <div className="space-y-5">
@@ -103,9 +103,9 @@ export function ProductInfo({ p }: { p: Produs }) {
       <BuyBox p={p} onSizeGuide={p.marimi ? () => setGuide(true) : undefined} />
       <FavButton slug={p.slug} nume={p.nume} label className="h-12 rounded-full border-2 border-linie bg-white px-5 hover:border-ciocolata" />
       <ul className="grid gap-2 rounded-3xl bg-white p-4 text-sm font-bold shadow-[var(--shadow-moale)] sm:grid-cols-3">
-        <li className="flex items-center gap-2"><Truck className="h-5 w-5 text-terra" aria-hidden="true" />Gratuit peste {livrare.pragGratuit} lei</li>
+        <li className="flex items-center gap-2"><Store className="h-5 w-5 text-terra" aria-hidden="true" />Ridici din Tecuci</li>
         <li className="flex items-center gap-2"><RotateCcw className="h-5 w-5 text-terra" aria-hidden="true" />Retur în 14 zile</li>
-        <li className="flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-terra" aria-hidden="true" />Plată la livrare <span className="tbd">exemplu</span></li>
+        <li className="flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-terra" aria-hidden="true" />Plătești la ridicare</li>
       </ul>
       <div>
         <div role="tablist" aria-label="Detalii produs" className="no-scrollbar flex gap-1 overflow-x-auto rounded-full bg-lapte-2 p-1"

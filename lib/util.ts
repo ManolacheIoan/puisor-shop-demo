@@ -40,8 +40,7 @@ export const cauta = (q: string) => {
 export function totaluri(subtotal: number, cadouri: number, cuponPct: number, metoda?: string) {
   const discount = Math.round(subtotal * cuponPct) / 100;
   const dupa = subtotal - discount + cadouri;
-  const m = livrare.metode.find((x) => x.id === metoda) ?? livrare.metode[0];
-  const transport = subtotal === 0 || dupa >= livrare.pragGratuit ? 0 : m.pret;
+  void metoda; const transport = 0; // ridicare din magazin: fără transport
   return { discount, transport, total: Math.round((dupa + transport) * 100) / 100, lipsa: Math.max(0, livrare.pragGratuit - dupa), dupa };
 }
 

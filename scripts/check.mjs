@@ -13,7 +13,7 @@ for (const w of [375, 768, 1280, 1920]) {
   console.log(`\n== ${w}px`);
   await p.goto(U, { waitUntil: "networkidle" });
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "fără scroll orizontal");
-  ok(await p.isVisible("text=Magazin demonstrativ realizat de Manotek — firmă fictivă. Comenzile nu sunt reale."), "banda demo");
+  ok(await p.isVisible("text=Magazin demonstrativ realizat de Manotek — firmă fictivă. Rezervările nu sunt reale."), "banda demo");
   ok((await p.locator("h1").count()) === 1, "un singur h1");
   // căutare cu sugestii
   const q = p.locator(w < 768 ? "#q-mob" : "#q-desk");
@@ -68,7 +68,7 @@ for (const w of [375, 768, 1280, 1920]) {
   await p.click('[role=radio]:has-text("3–6 luni")'); await p.check('label:has-text("Ambalează-l cadou") input');
   await p.fill("textarea", "La mulți ani!"); await p.click('button:has-text("Adaugă în coș")'); await p.waitForTimeout(900);
   ok(await p.locator("#sertar-cos").isVisible(), "sertarul coșului se deschide");
-  ok((await p.locator("#sertar-cos").innerText()).includes("Mai ai"), "bara livrare gratuită");
+  ok((await p.locator("#sertar-cos").innerText()).includes("ridici din magazinul"), "sertar: mesaj ridicare");
   await p.keyboard.press("Escape"); await p.waitForTimeout(300);
   await p.click('main button:has-text("Adaugă la favorite")'); await p.waitForTimeout(300);
   // coș complet
@@ -79,21 +79,22 @@ for (const w of [375, 768, 1280, 1920]) {
   ok(await p.isVisible("text=Codul nu e valid"), "cod invalid respins");
   await p.fill("#cupon", "puisor10"); await p.click('button:has-text("Aplică")'); await p.waitForTimeout(200);
   const txt = await p.locator('aside[aria-label="Sumar comandă"]').innerText();
-  ok(txt.includes("−9,80 lei") && txt.includes("128,19 lei"), "PUISOR10: 2×49 − 10% + cadou 20 + livrare 19,99 = 128,19 lei");
-  ok((await p.locator("main").innerText()).includes("până la livrarea gratuită"), "progres livrare gratuită");
+  ok(txt.includes("−9,80 lei") && txt.includes("108,20 lei"), "PUISOR10: 2×49 − 10% + cadou 20, ridicare gratuită = 108,20 lei");
+  ok((await p.locator("main").innerText()).includes("ridici din magazinul nostru"), "mesaj ridicare din magazin");
   // checkout
   await p.goto(U + "checkout/", { waitUntil: "networkidle" });
   await p.click('button:has-text("Continuă")'); await p.waitForTimeout(200);
-  ok((await p.locator(".err").count()) === 6, `date goale → ${await p.locator(".err").count()} erori`);
+  ok((await p.locator(".err").count()) === 3, `date goale → ${await p.locator(".err").count()} erori`);
   await p.fill("#f-nume", "Ana Popescu"); await p.fill("#f-telefon", "0722 123 456"); await p.fill("#f-email", "ana@exemplu.ro");
-  await p.selectOption("#f-judet", "Galați"); await p.fill("#f-oras", "Tecuci"); await p.fill("#f-adresa", "Str. Exemplu 1");
   await p.click('button:has-text("Continuă")'); await p.waitForTimeout(400);
-  await p.click('label:has-text("Easybox")'); await p.click('button:has-text("Continuă")'); await p.waitForTimeout(400);
-  await p.fill("#f-nr", "4111 1111 1111 1111"); await p.click('button:has-text("Plasează comanda")'); await p.waitForTimeout(200);
-  ok(await p.isVisible("text=se acceptă doar cardul de test"), "card real respins");
-  await p.click('button:has-text("Completează cu date de test")'); await p.click('button:has-text("Plasează comanda")');
+  await p.click('button:has-text("Continuă")'); await p.waitForTimeout(200);
+  ok(await p.isVisible("text=Alege ziua"), "ziua de ridicare e obligatorie");
+  await p.click("#f-zi"); await p.click("#f-interval"); await p.click('button:has-text("Continuă")'); await p.waitForTimeout(400);
+  await p.click('button:has-text("Trimite rezervarea")'); await p.waitForTimeout(200);
+  ok(await p.isVisible("text=Bifează ca să confirmi"), "confirmarea e obligatorie");
+  await p.check("#f-acord"); await p.click('button:has-text("Trimite rezervarea")');
   await p.waitForURL(/comanda-confirmata/, { timeout: 8000 }); await p.waitForTimeout(800);
-  ok(/PS-\d{4}-\d{5}/.test(await p.locator("main").innerText()), "confirmare cu număr de comandă");
+  ok(/RZ-\d{4}-\d{5}/.test(await p.locator("main").innerText()), "confirmare cu număr de rezervare");
   ok(await p.evaluate(() => JSON.parse(localStorage.getItem("puisor-demo")).state.cos.length === 0), "coșul se golește");
   // favorite persistă
   await p.goto(U + "favorite/", { waitUntil: "networkidle" });

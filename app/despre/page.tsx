@@ -15,7 +15,7 @@ export default function Page() {
           <p className="eyebrow">Povestea noastră <span className="tbd">exemplu</span></p>
           <h1 className="h-display mt-2 text-[2.4rem] md:text-5xl">Un magazin mic, făcut cu grijă</h1>
           <p className="mt-5 text-lg text-ciocolata-2">Puișor a pornit dintr-o întrebare simplă: unde găsești lucruri frumoase pentru cei mici, fără să cauți prin sute de pagini? Așa că am ales noi, puține și bune: jucării care țin, hăinuțe moi și cărți de citit seara.</p>
-          <p className="mt-4 text-lg text-ciocolata-2">Suntem în Tecuci și trimitem în toată țara. Fiecare colet pleacă ambalat cu grijă, ca și cum l-am trimite cuiva drag.</p>
+          <p className="mt-4 text-lg text-ciocolata-2">Suntem în Tecuci, unde ne poți vizita oricând. Rezervi online ce îți place, iar noi pregătim totul, ambalat cu grijă, ca și cum l-am dărui cuiva drag.</p>
           <p className="mt-4 rounded-2xl bg-unt-l p-4 text-sm font-bold">Puișor este o firmă fictivă. Magazinul este un exemplu de portofoliu realizat de Manotek.</p>
         </div>
         <div className="relative"><Photo name="camera1" wide alt="Pătuț alb cu lenjerie roz pal într-o cameră luminoasă" sizes="(min-width:768px) 50vw, 100vw" className="aspect-[4/3] rounded-[2.5rem]" />

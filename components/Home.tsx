@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { m, AnimatePresence } from "framer-motion";
-import { ArrowRight, Gift, RotateCcw, Truck, Wallet, Clock, Mail, AtSign, RefreshCw, Check } from "lucide-react";
+import { ArrowRight, Gift, RotateCcw, Store, Wallet, Clock, Mail, AtSign, RefreshCw, Check } from "lucide-react";
 import { produse, type Pentru } from "@/content/products";
 import { beneficii, instagram, site, varste, type Varsta } from "@/content/site";
 import { Photo } from "./Photo";
@@ -186,7 +186,7 @@ export function GiftBanner() {
   );
 }
 
-const ICONS = { Truck, RotateCcw, Gift, Wallet };
+const ICONS = { Store, RotateCcw, Gift, Wallet };
 export function Benefits() {
   const tone = ["bg-salvie-l", "bg-cer-l", "bg-piersica-l", "bg-unt-l"];
   return (
@@ -211,7 +211,7 @@ export function Newsletter() {
         <Star className="absolute bottom-6 right-[30%] w-8 opacity-80" />
         <div className="relative grid items-center gap-6 md:grid-cols-2">
           <div>
-            <h2 id="nl-t" className="h-display text-[1.9rem] md:text-[2.4rem]">Primește 10% reducere la prima comandă</h2>
+            <h2 id="nl-t" className="h-display text-[1.9rem] md:text-[2.4rem]">Primește 10% reducere la prima rezervare</h2>
             <p className="mt-3 text-lapte/85">Scriem rar și doar despre noutăți, idei de cadouri și oferte. <span className="tbd">exemplu</span></p>
           </div>
           {ok ? <p className="rounded-3xl bg-white/10 p-5 font-bold" role="status"><Check className="mr-2 inline h-5 w-5" aria-hidden="true" />Mulțumim! Codul tău (demo) este PUISOR10. Nu am trimis niciun e-mail — e un magazin demonstrativ.</p> : (

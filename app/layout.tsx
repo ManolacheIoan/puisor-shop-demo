@@ -30,7 +30,7 @@ const jsonLd = {
   "@context": "https://schema.org", "@type": "Store", name: site.numeLung,
   description: "Magazin demonstrativ realizat de Manotek pentru o firmă fictivă. " + site.descriere,
   url: SITE_URL + "/", image: SITE_URL + "/og.jpg", logo: SITE_URL + "/icon.svg", telephone: site.telefon, email: site.email,
-  priceRange: "lei", currenciesAccepted: "RON", paymentAccepted: "Card, Ramburs",
+  priceRange: "lei", currenciesAccepted: "RON", paymentAccepted: "Numerar, Card",
   address: { "@type": "PostalAddress", addressLocality: site.oras, addressRegion: "Galați", addressCountry: "RO" },
 };
 

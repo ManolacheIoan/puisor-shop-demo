@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { m, AnimatePresence, useAnimationControls } from "framer-motion";
-import { ChevronDown, Heart, Home, LayoutGrid, Search, ShoppingBag, Truck, User, Info, Check } from "lucide-react";
+import { ChevronDown, Heart, Home, LayoutGrid, Search, ShoppingBag, Store, User, Info, Check } from "lucide-react";
 import { categorii, site } from "@/content/site";
 import { produse } from "@/content/products";
 import { catUrl, cauta, leiS, prodUrl } from "@/lib/util";
@@ -156,7 +156,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-linie/70 bg-lapte/90 backdrop-blur-md">
       <div className="bg-unt px-4 py-1.5 text-center text-[13px] font-bold">
-        <Truck className="mr-1.5 inline h-4 w-4 -translate-y-px" aria-hidden="true" />{site.promoBar} <span className="tbd">exemplu</span>
+        <Store className="mr-1.5 inline h-4 w-4 -translate-y-px" aria-hidden="true" />{site.promoBar} <span className="tbd">exemplu</span>
       </div>
       <div className="wrap flex items-center gap-3 py-3 lg:gap-8">
         <Logo />

@@ -4,14 +4,15 @@ export const site = {
   nume: "Puișor",
   numeLung: "Puișor — Magazin pentru cei mici",
   slogan: "Lucruri mici pentru bucurii mari",
-  descriere: "Jucării, hăinuțe, cărți și cadouri alese cu grijă pentru bebeluși și copii până la 8 ani. Livrare în toată țara.",
+  descriere: "Jucării, hăinuțe, cărți și cadouri alese cu grijă pentru bebeluși și copii până la 8 ani. Rezervi online și ridici din magazinul nostru din Tecuci.",
   oras: "Tecuci",
   telefon: "07XX XXX XXX",
   email: "comenzi@exemplu.ro",
   instagram: "@puisor.shop",
-  program: "Luni–Vineri 9:00–18:00 [exemplu]",
-  demo: "Magazin demonstrativ realizat de Manotek — firmă fictivă. Comenzile nu sunt reale.",
-  promoBar: "Livrare gratuită la comenzi peste 200 lei",
+  program: "Luni–Vineri 9:00–18:00, Sâmbătă 9:00–14:00 [exemplu]",
+  adresa: "Str. Exemplu nr. 1, Tecuci [exemplu]",
+  demo: "Magazin demonstrativ realizat de Manotek — firmă fictivă. Rezervările nu sunt reale.",
+  promoBar: "Rezervi online, ridici din magazinul din Tecuci",
 };
 
 export const livrare = {
@@ -46,19 +47,20 @@ export const varste: { id: Varsta; nume: string; scurt: string }[] = [
 ];
 
 export const beneficii = [
-  { icon: "Truck", titlu: "Livrare în toată țara", text: "Gratuită peste 200 lei. [exemplu]" },
+  { icon: "Store", titlu: "Rezervi online", text: "Îți păstrăm produsele 3 zile. [exemplu]" },
   { icon: "RotateCcw", titlu: "Retur în 14 zile", text: "Simplu, fără întrebări incomode." },
   { icon: "Gift", titlu: "Ambalare cadou", text: "Hârtie, fundiță și felicitare: +10 lei." },
-  { icon: "Wallet", titlu: "Plată la livrare", text: "Sau cu cardul, cum îți e comod. [exemplu]" },
+  { icon: "Wallet", titlu: "Plătești în magazin", text: "Numerar sau card, la ridicare. [exemplu]" },
 ] as const;
 
 export const faq: { grup: string; intrebari: [string, string][] }[] = [
   {
-    grup: "Livrare",
+    grup: "Rezervare și ridicare",
     intrebari: [
-      ["Cât durează livrarea?", "De obicei 1–3 zile lucrătoare, prin curier sau la un easybox. [exemplu]"],
-      ["Cât costă livrarea?", "19,99 lei prin curier și 14,99 lei la easybox. Peste 200 lei, livrarea e gratuită. [exemplu]"],
-      ["Livrați în toată țara?", "Da, livrăm oriunde în România. [exemplu]"],
+      ["Cum funcționează rezervarea?", "Pui produsele în coș, alegi ziua în care treci pe la noi și trimiți rezervarea. Te sunăm sau îți scriem când totul e pregătit."],
+      ["Cât timp îmi păstrați produsele?", "3 zile de la ziua aleasă. Dacă nu ajungi, ne scrii și mai păstrăm puțin. [exemplu]"],
+      ["Cum plătesc?", "În magazin, la ridicare, numerar sau cu cardul. Nu plătești nimic online. [exemplu]"],
+      ["Livrați acasă?", "Momentan nu. Toate produsele se ridică din magazinul nostru din Tecuci."],
     ],
   },
   {
@@ -79,15 +81,15 @@ export const faq: { grup: string; intrebari: [string, string][] }[] = [
     grup: "Cadouri",
     intrebari: [
       ["Puteți ambala produsul cadou?", "Da. Bifează „Ambalează-l cadou” pe pagina produsului (+10 lei) și scrie mesajul pentru felicitare."],
-      ["Trimiteți direct la cel care primește cadoul?", "Da, pune adresa lui la livrare. Nu punem bonul în colet dacă ne spui. [exemplu]"],
-      ["Cum folosesc cardul cadou?", "Primești un cod pe e-mail, pe care îl introduci la plată. [exemplu]"],
+      ["Poate ridica altcineva cadoul?", "Da. Scrie la observații numele persoanei, iar noi îi dăm pachetul gata ambalat."],
+      ["Cum folosesc cardul cadou?", "Îl primești în magazin, într-un plic, și îl poți folosi la orice cumpărătură. [exemplu]"],
     ],
   },
 ];
 
 export const comenziExemplu = [
-  { nr: "PS-24817", data: "12 noiembrie 2026", total: 238.0, stare: "Livrată", produse: 3 },
-  { nr: "PS-23590", data: "28 octombrie 2026", total: 129.0, stare: "Livrată", produse: 1 },
+  { nr: "PS-24817", data: "12 noiembrie 2026", total: 238.0, stare: "Ridicată", produse: 3 },
+  { nr: "PS-23590", data: "28 octombrie 2026", total: 129.0, stare: "Ridicată", produse: 1 },
   { nr: "PS-22104", data: "3 septembrie 2026", total: 87.99, stare: "Returnată", produse: 2 },
 ];
 

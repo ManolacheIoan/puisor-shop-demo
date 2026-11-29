@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { m, AnimatePresence } from "framer-motion";
-import { AlertTriangle, ArrowLeft, ArrowRight, Box, CreditCard, Lock, Truck, Wallet, Check } from "lucide-react";
-import { cupoane, livrare } from "@/content/site";
+import { ArrowLeft, ArrowRight, Clock, MapPin, Store, Wallet, Check } from "lucide-react";
+import { cupoane, site } from "@/content/site";
 import { useCartSums, useHydrated, useShop } from "@/lib/store";
 import { lei, totaluri } from "@/lib/util";
 import { CartLines, Coupon, EmptyCart, FreeShipBar, Summary } from "./Cart";
@@ -27,7 +27,7 @@ export function CartPage() {
         <div className="card space-y-5 p-6">
           <Coupon />
           <Summary />
-          <Link href="/checkout/" className="btn btn-terra w-full">Finalizează comanda<ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
+          <Link href="/checkout/" className="btn btn-terra w-full">Rezervă produsele<ArrowRight className="h-5 w-5" aria-hidden="true" /></Link>
           <Link href="/produse/" className="btn btn-soft w-full">Continuă cumpărăturile</Link>
         </div>
       </aside>
@@ -35,8 +35,7 @@ export function CartPage() {
   );
 }
 
-type Date_ = { nume: string; telefon: string; email: string; judet: string; oras: string; adresa: string; note: string };
-const JUDETE = ["Alba", "Arad", "Argeș", "Bacău", "Bihor", "Bistrița-Năsăud", "Botoșani", "Brașov", "Brăila", "București", "Buzău", "Caraș-Severin", "Călărași", "Cluj", "Constanța", "Covasna", "Dâmbovița", "Dolj", "Galați", "Giurgiu", "Gorj", "Harghita", "Hunedoara", "Ialomița", "Iași", "Ilfov", "Maramureș", "Mehedinți", "Mureș", "Neamț", "Olt", "Prahova", "Satu Mare", "Sălaj", "Sibiu", "Suceava", "Teleorman", "Timiș", "Tulcea", "Vaslui", "Vâlcea", "Vrancea"];
+type Date_ = { nume: string; telefon: string; email: string; note: string };
 
 function Field({ label, name, err, children }: { label: string; name: string; err?: string; children: React.ReactElement<React.InputHTMLAttributes<HTMLInputElement>> }) {
   return (
@@ -47,8 +46,21 @@ function Field({ label, name, err, children }: { label: string; name: string; er
   );
 }
 
-const newOrderNr = () => `PS-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 89999)}`;
-const TEST_CARD = "4242 4242 4242 4242";
+const newOrderNr = () => `RZ-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 89999)}`;
+const ZILE = ["duminică", "luni", "marți", "miercuri", "joi", "vineri", "sâmbătă"];
+const LUNI = ["ian.", "feb.", "mar.", "apr.", "mai", "iun.", "iul.", "aug.", "sep.", "oct.", "nov.", "dec."];
+/** Următoarele 6 zile în care magazinul e deschis (fără duminică), începând de mâine. */
+function zileRidicare() {
+  const out: { id: string; zi: string; data: string; sambata: boolean }[] = [];
+  const d = new Date(); d.setHours(12, 0, 0, 0);
+  while (out.length < 6) {
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() === 0) continue;
+    out.push({ id: d.toISOString().slice(0, 10), zi: out.length === 0 && new Date().getDay() !== 6 ? "mâine" : ZILE[d.getDay()], data: `${d.getDate()} ${LUNI[d.getMonth()]}`, sambata: d.getDay() === 6 });
+  }
+  return out;
+}
+const INTERVALE = [["dimineata", "Dimineața", "9:00–12:00"], ["pranz", "La prânz", "12:00–15:00"], ["seara", "După-amiaza", "15:00–18:00"]] as const;
 
 export function Checkout() {
   const h = useHydrated();
@@ -56,16 +68,20 @@ export function Checkout() {
   const { cos, subtotal, cadouri } = useCartSums();
   const { cupon, goleste } = useShop();
   const [step, setStep] = useState(0);
-  const [d, setD] = useState<Date_>({ nume: "", telefon: "", email: "", judet: "", oras: "", adresa: "", note: "" });
-  const [metoda, setMetoda] = useState("curier");
-  const [plata, setPlata] = useState<"card" | "ramburs">("card");
-  const [card, setCard] = useState({ nr: "", exp: "", cvc: "", nume: "" });
+  const [d, setD] = useState<Date_>({ nume: "", telefon: "", email: "", note: "" });
+  const [zile] = useState(zileRidicare);
+  const [zi, setZi] = useState("");
+  const [interval, setInterval_] = useState("");
+  const [acord, setAcord] = useState(false);
   const [err, setErr] = useState<Record<string, string>>({});
   const [sending, setSending] = useState(false);
   useEffect(() => { document.getElementById("pas-t")?.focus(); }, [step]);
   if (!h) return <div className="min-h-[50vh]" />;
   if (!cos.length && !sending) return <div className="card mx-auto max-w-xl"><EmptyCart /></div>;
-  const t = totaluri(subtotal, cadouri, cupon ? cupoane[cupon] : 0, metoda);
+  const t = totaluri(subtotal, cadouri, cupon ? cupoane[cupon] : 0);
+  const ziAleasa = zile.find((x) => x.id === zi);
+  const intervale = ziAleasa?.sambata ? INTERVALE.slice(0, 2).map((x, i) => (i === 1 ? [x[0], x[1], "12:00–14:00"] as const : x)) : INTERVALE;
+  const intAles = intervale.find((x) => x[0] === interval);
 
   const validate = () => {
     const e: Record<string, string> = {};
@@ -73,16 +89,12 @@ export function Checkout() {
       if (d.nume.trim().length < 3) e.nume = "Scrie numele complet.";
       if (!/^(\+?4?0)7\d{8}$/.test(d.telefon.replace(/[\s.-]/g, ""))) e.telefon = "Număr de mobil românesc, ex. 0722 123 456.";
       if (!/^\S+@\S+\.\S+$/.test(d.email)) e.email = "Adresă de e-mail validă, ex. nume@exemplu.ro.";
-      if (!d.judet) e.judet = "Alege județul.";
-      if (d.oras.trim().length < 2) e.oras = "Scrie localitatea.";
-      if (d.adresa.trim().length < 5) e.adresa = "Scrie strada și numărul.";
     }
-    if (step === 2 && plata === "card") {
-      if (card.nr.replace(/\s/g, "") !== TEST_CARD.replace(/\s/g, "")) e.nr = `Demo: se acceptă doar cardul de test ${TEST_CARD}.`;
-      if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(card.exp)) e.exp = "Format LL/AA, ex. 12/30.";
-      if (!/^\d{3}$/.test(card.cvc)) e.cvc = "3 cifre, ex. 123.";
-      if (card.nume.trim().length < 3) e.cnume = "Numele de pe card.";
+    if (step === 1) {
+      if (!zi) e.zi = "Alege ziua în care treci pe la noi.";
+      else if (!intAles) e.interval = "Alege intervalul orar.";
     }
+    if (step === 2 && !acord) e.acord = "Bifează ca să confirmi rezervarea.";
     setErr(e);
     const first = Object.keys(e)[0];
     if (first) setTimeout(() => document.getElementById(`f-${first}`)?.focus(), 0);
@@ -93,19 +105,20 @@ export function Checkout() {
     setSending(true);
     const nr = newOrderNr();
     const linii = cos.map((l) => ({ ...l, nume: getProdus(l.slug)?.nume, pret: getProdus(l.slug)?.pret }));
-    // Nimic nu se trimite nicăieri: comanda rămâne doar în acest browser (sessionStorage), pentru pagina de confirmare.
-    sessionStorage.setItem("puisor-comanda", JSON.stringify({ nr, total: t.total, nume: d.nume.split(" ")[0], email: d.email, metoda, plata, linii }));
+    // Nimic nu se trimite nicăieri: rezervarea rămâne doar în acest browser (sessionStorage), pentru pagina de confirmare.
+    sessionStorage.setItem("puisor-comanda", JSON.stringify({ nr, total: t.total, nume: d.nume.split(" ")[0], email: d.email, ridicare: `${ziAleasa!.zi}, ${ziAleasa!.data}, ${intAles![2]}`, linii }));
     setTimeout(() => { router.push("/comanda-confirmata/"); goleste(); }, 900);
   };
   const inp = (k: keyof Date_, extra: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <input id={`f-${k}`} name={k} className="input" value={d[k]} onChange={(e) => setD({ ...d, [k]: e.target.value })} aria-invalid={!!err[k]} aria-describedby={err[k] ? `e-${k}` : undefined} {...extra} />
   );
-  const pasi = ["Date de livrare", "Metodă de livrare", "Plată"];
+  const pasi = ["Datele tale", "Când treci pe la noi", "Confirmă rezervarea"];
+  const opt = (on: boolean) => `flex cursor-pointer items-center gap-3 rounded-3xl border-2 p-4 transition ${on ? "border-ciocolata bg-lapte" : "border-linie hover:border-ciocolata-2"}`;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
       <div>
-        <ol className="mb-6 grid grid-cols-3 gap-2" aria-label="Pașii comenzii">
+        <ol className="mb-6 grid grid-cols-3 gap-2" aria-label="Pașii rezervării">
           {pasi.map((p, i) => (
             <li key={p} aria-current={i === step ? "step" : undefined} className={`flex items-center gap-2 rounded-2xl px-3 py-2.5 text-sm font-extrabold ${i === step ? "bg-ciocolata text-lapte" : i < step ? "bg-salvie-l" : "bg-white text-muted"}`}>
               <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full ${i === step ? "bg-lapte text-ciocolata" : "bg-white"}`}>{i < step ? <Check className="h-4 w-4" aria-hidden="true" /> : i + 1}</span>
@@ -119,69 +132,67 @@ export function Checkout() {
             <m.div key={step} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: .22 }}>
               {step === 0 && (
                 <div className="grid gap-4 sm:grid-cols-2">
+                  <p className="sm:col-span-2 flex items-start gap-3 rounded-3xl bg-salvie-l p-4 font-semibold"><Store className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />Rezervi online și ridici din magazinul nostru din {site.oras}. Te contactăm când produsele sunt pregătite.</p>
                   <div className="sm:col-span-2"><Field label="Nume și prenume" name="nume" err={err.nume}>{inp("nume", { autoComplete: "name" })}</Field></div>
                   <Field label="Telefon" name="telefon" err={err.telefon}>{inp("telefon", { type: "tel", autoComplete: "tel", inputMode: "tel", placeholder: "07XX XXX XXX" })}</Field>
                   <Field label="E-mail" name="email" err={err.email}>{inp("email", { type: "email", autoComplete: "email" })}</Field>
-                  <label className="field" htmlFor="f-judet"><span>Județ</span>
-                    <select id="f-judet" className="input" value={d.judet} onChange={(e) => setD({ ...d, judet: e.target.value })} aria-invalid={!!err.judet} aria-describedby={err.judet ? "e-judet" : undefined} autoComplete="address-level1">
-                      <option value="">Alege județul</option>{JUDETE.map((j) => <option key={j}>{j}</option>)}
-                    </select>{err.judet && <p id="e-judet" className="err">{err.judet}</p>}</label>
-                  <Field label="Localitate" name="oras" err={err.oras}>{inp("oras", { autoComplete: "address-level2" })}</Field>
-                  <div className="sm:col-span-2"><Field label="Adresă (stradă, număr, bloc, apartament)" name="adresa" err={err.adresa}>{inp("adresa", { autoComplete: "street-address" })}</Field></div>
-                  <div className="sm:col-span-2"><Field label="Observații pentru curier (opțional)" name="note">{inp("note")}</Field></div>
+                  <div className="sm:col-span-2"><Field label="Observații (opțional)" name="note">{inp("note", { placeholder: "ex. ridică bunica, Maria" })}</Field></div>
                 </div>
               )}
               {step === 1 && (
-                <fieldset className="space-y-3"><legend className="sr-only">Metodă de livrare</legend>
-                  {livrare.metode.map((x) => (
-                    <label key={x.id} className={`flex cursor-pointer items-center gap-4 rounded-3xl border-2 p-4 transition ${metoda === x.id ? "border-ciocolata bg-lapte" : "border-linie hover:border-ciocolata-2"}`}>
-                      <input type="radio" name="metoda" value={x.id} checked={metoda === x.id} onChange={() => setMetoda(x.id)} className="h-5 w-5 accent-[#3d2c2a]" />
-                      {x.id === "curier" ? <Truck className="h-6 w-6" aria-hidden="true" /> : <Box className="h-6 w-6" aria-hidden="true" />}
-                      <span className="flex-1"><span className="block font-extrabold">{x.nume} <span className="tbd">exemplu</span></span><span className="text-sm text-muted">{x.termen}</span></span>
-                      <span className="num font-extrabold">{t.dupa >= livrare.pragGratuit ? "Gratuit" : lei(x.pret)}</span>
-                    </label>
-                  ))}
-                </fieldset>
+                <div className="space-y-6">
+                  <fieldset><legend className="mb-3 font-extrabold">Ziua</legend>
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                      {zile.map((x, i) => (
+                        <label key={x.id} className={opt(zi === x.id)}>
+                          <input id={i === 0 ? "f-zi" : undefined} type="radio" name="zi" checked={zi === x.id} onChange={() => { setZi(x.id); setInterval_(""); setErr({}); }} className="h-5 w-5 accent-[#3d2c2a]" aria-describedby={err.zi ? "e-zi" : undefined} />
+                          <span><span className="block font-extrabold capitalize">{x.zi}</span><span className="num text-sm text-muted">{x.data}</span></span>
+                        </label>
+                      ))}
+                    </div>
+                    {err.zi && <p id="e-zi" className="err mt-2">{err.zi}</p>}
+                  </fieldset>
+                  {zi && (
+                    <fieldset><legend className="mb-3 font-extrabold">Intervalul</legend>
+                      <div className="grid gap-3 sm:grid-cols-3">
+                        {intervale.map(([v, l, o], i) => (
+                          <label key={v} className={opt(interval === v)}>
+                            <input id={i === 0 ? "f-interval" : undefined} type="radio" name="interval" checked={interval === v} onChange={() => { setInterval_(v); setErr({}); }} className="h-5 w-5 accent-[#3d2c2a]" aria-describedby={err.interval ? "e-interval" : undefined} />
+                            <span><span className="block font-extrabold">{l}</span><span className="num text-sm text-muted">{o}</span></span>
+                          </label>
+                        ))}
+                      </div>
+                      {err.interval && <p id="e-interval" className="err mt-2">{err.interval}</p>}
+                    </fieldset>
+                  )}
+                  <p className="flex items-start gap-2 text-sm font-semibold text-muted"><Clock className="h-4 w-4 shrink-0 translate-y-0.5" aria-hidden="true" />Program: {site.program.replace(" [exemplu]", "")} <span className="tbd">exemplu</span></p>
+                </div>
               )}
               {step === 2 && (
                 <div className="space-y-5">
-                  <fieldset className="grid gap-3 sm:grid-cols-2"><legend className="sr-only">Metodă de plată</legend>
-                    {([["card", "Card online", CreditCard], ["ramburs", "Ramburs (plată la livrare)", Wallet]] as const).map(([v, l, I]) => (
-                      <label key={v} className={`flex cursor-pointer items-center gap-3 rounded-3xl border-2 p-4 font-extrabold transition ${plata === v ? "border-ciocolata bg-lapte" : "border-linie hover:border-ciocolata-2"}`}>
-                        <input type="radio" name="plata" checked={plata === v} onChange={() => setPlata(v)} className="h-5 w-5 accent-[#3d2c2a]" /><I className="h-5 w-5" aria-hidden="true" />{l}
-                      </label>
-                    ))}
-                  </fieldset>
-                  {plata === "card" ? (
-                    <div className="space-y-4 rounded-3xl bg-unt-l p-5">
-                      <p className="flex items-start gap-2 rounded-2xl bg-white p-3 text-sm font-extrabold text-terra" role="note"><AlertTriangle className="h-5 w-5 shrink-0" aria-hidden="true" />Demo — nu introduceți date reale. Se acceptă doar cardul de test {TEST_CARD}.</p>
-                      <button type="button" className="btn btn-soft btn-sm" onClick={() => { setCard({ nr: TEST_CARD, exp: "12/30", cvc: "123", nume: d.nume || "Test Demo" }); setErr({}); }}>Completează cu date de test</button>
-                      <Field label="Număr card (test)" name="nr" err={err.nr}>
-                        <input id="f-nr" className="input num" inputMode="numeric" autoComplete="off" placeholder={TEST_CARD} value={card.nr} maxLength={19} aria-invalid={!!err.nr} aria-describedby={err.nr ? "e-nr" : undefined}
-                          onChange={(e) => setCard({ ...card, nr: e.target.value.replace(/\D/g, "").slice(0, 16).replace(/(.{4})/g, "$1 ").trim() })} />
-                      </Field>
-                      <div className="grid grid-cols-2 gap-4">
-                        <Field label="Expiră (LL/AA)" name="exp" err={err.exp}><input id="f-exp" className="input num" inputMode="numeric" autoComplete="off" placeholder="12/30" value={card.exp} maxLength={5} aria-invalid={!!err.exp} aria-describedby={err.exp ? "e-exp" : undefined}
-                          onChange={(e) => { const v = e.target.value.replace(/\D/g, "").slice(0, 4); setCard({ ...card, exp: v.length > 2 ? `${v.slice(0, 2)}/${v.slice(2)}` : v }); }} /></Field>
-                        <Field label="CVC" name="cvc" err={err.cvc}><input id="f-cvc" className="input num" inputMode="numeric" autoComplete="off" placeholder="123" value={card.cvc} maxLength={3} aria-invalid={!!err.cvc} aria-describedby={err.cvc ? "e-cvc" : undefined}
-                          onChange={(e) => setCard({ ...card, cvc: e.target.value.replace(/\D/g, "").slice(0, 3) })} /></Field>
-                      </div>
-                      <Field label="Nume pe card" name="cnume" err={err.cnume}><input id="f-cnume" className="input" autoComplete="off" value={card.nume} aria-invalid={!!err.cnume} aria-describedby={err.cnume ? "e-cnume" : undefined} onChange={(e) => setCard({ ...card, nume: e.target.value })} /></Field>
-                      <p className="flex items-center gap-2 text-xs font-bold text-muted"><Lock className="h-4 w-4" aria-hidden="true" />Datele nu se trimit nicăieri. Nu există procesator de plăți.</p>
-                    </div>
-                  ) : <p className="rounded-3xl bg-salvie-l p-5 font-semibold">Plătești curierului, cash sau cu cardul, la primirea coletului. <span className="tbd">exemplu</span></p>}
+                  <dl className="grid gap-3 rounded-3xl bg-unt-l p-5 sm:grid-cols-2">
+                    <div><dt className="text-sm font-bold text-muted">Pe numele</dt><dd className="font-extrabold">{d.nume}</dd><dd className="text-sm">{d.telefon} · {d.email}</dd></div>
+                    <div><dt className="text-sm font-bold text-muted">Ridicare</dt><dd className="font-extrabold first-letter:uppercase">{ziAleasa?.zi}, {ziAleasa?.data}</dd><dd className="num text-sm">{intAles?.[1]}, {intAles?.[2]}</dd></div>
+                    <div className="sm:col-span-2"><dt className="text-sm font-bold text-muted">Magazinul</dt><dd className="flex items-center gap-2 font-extrabold"><MapPin className="h-4 w-4" aria-hidden="true" />Puișor, {site.adresa.replace(" [exemplu]", "")} <span className="tbd">exemplu</span></dd></div>
+                  </dl>
+                  <p className="flex items-start gap-3 rounded-3xl bg-salvie-l p-4 font-semibold"><Wallet className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />Nu plătești nimic acum. Plătești în magazin, la ridicare, numerar sau cu cardul. <span className="tbd">exemplu</span></p>
+                  <label className="flex cursor-pointer items-start gap-3 font-semibold" htmlFor="f-acord">
+                    <input id="f-acord" type="checkbox" checked={acord} onChange={(e) => { setAcord(e.target.checked); setErr({}); }} className="mt-1 h-5 w-5 accent-[#3d2c2a]" aria-invalid={!!err.acord} aria-describedby={err.acord ? "e-acord" : undefined} />
+                    <span>Am înțeles că produsele se păstrează 3 zile de la data aleasă. <span className="tbd">exemplu</span></span>
+                  </label>
+                  {err.acord && <p id="e-acord" className="err">{err.acord}</p>}
                 </div>
               )}
             </m.div>
           </AnimatePresence>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
             {step > 0 ? <button type="button" className="btn btn-soft" onClick={() => setStep(step - 1)}><ArrowLeft className="h-5 w-5" aria-hidden="true" />Înapoi</button> : <Link href="/cos/" className="btn btn-soft"><ArrowLeft className="h-5 w-5" aria-hidden="true" />Înapoi la coș</Link>}
-            <button type="submit" className="btn btn-terra" disabled={sending}>{step < 2 ? "Continuă" : sending ? "Se plasează…" : `Plasează comanda (demo) · ${lei(t.total)}`}{step < 2 && <ArrowRight className="h-5 w-5" aria-hidden="true" />}</button>
+            <button type="submit" className="btn btn-terra" disabled={sending}>{step < 2 ? "Continuă" : sending ? "Se trimite…" : "Trimite rezervarea (demo)"}{step < 2 && <ArrowRight className="h-5 w-5" aria-hidden="true" />}</button>
           </div>
         </form>
       </div>
       <aside className="card space-y-4 self-start p-6 lg:sticky lg:top-44" aria-label="Sumar comandă">
-        <h2 className="h-display text-xl">Comanda ta</h2>
+        <h2 className="h-display text-xl">Rezervarea ta</h2>
         <ul className="space-y-3">
           {cos.map((l) => { const p = getProdus(l.slug)!; return (
             <li key={l.key} className="flex items-center gap-3 text-sm">
@@ -190,20 +201,20 @@ export function Checkout() {
               <span className="num font-extrabold">{lei(p.pret * l.qty)}</span>
             </li>); })}
         </ul>
-        <div className="border-t border-linie pt-4"><Summary metoda={step >= 1 ? metoda : undefined} /></div>
+        <div className="border-t border-linie pt-4"><Summary metoda="ridicare" /></div>
         {step === 0 && <Coupon />}
       </aside>
     </div>
   );
 }
 
-type Comanda = { nr: string; total: number; nume: string; email: string; metoda: string; plata: string; linii: { key: string; nume?: string; qty: number; pret?: number }[] };
+type Comanda = { nr: string; total: number; nume: string; email: string; ridicare?: string; linii: { key: string; nume?: string; qty: number; pret?: number }[] };
 export function Confirmation() {
   const [c, setC] = useState<Comanda | null | undefined>(undefined);
   useEffect(() => { const s = sessionStorage.getItem("puisor-comanda"); queueMicrotask(() => setC(s ? JSON.parse(s) : null)); }, []);
   if (c === undefined) return <div className="min-h-[50vh]" />;
   if (!c) return (
-    <div className="card mx-auto max-w-xl p-10 text-center"><h1 className="h-display text-3xl">Nicio comandă de afișat</h1><p className="mt-3 text-muted">Pagina apare după ce plasezi o comandă demo.</p><Link href="/produse/" className="btn btn-primary mt-6">Descoperă colecția</Link></div>
+    <div className="card mx-auto max-w-xl p-10 text-center"><h1 className="h-display text-3xl">Nicio rezervare de afișat</h1><p className="mt-3 text-muted">Pagina apare după ce trimiți o rezervare demo.</p><Link href="/produse/" className="btn btn-primary mt-6">Descoperă colecția</Link></div>
   );
   return (
     <div className="card relative mx-auto max-w-2xl overflow-hidden p-6 text-center md:p-12">
@@ -214,14 +225,15 @@ export function Confirmation() {
       <m.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 14, delay: .15 }} className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-salvie">
         <svg viewBox="0 0 52 52" className="h-12 w-12" aria-hidden="true"><m.path d="M14 27l8 8 16-17" fill="none" stroke="#3d2c2a" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: .5, duration: .5 }} /></svg>
       </m.div>
-      <h1 className="h-display mt-6 text-[2rem] md:text-4xl">Mulțumim{c.nume ? `, ${c.nume}` : ""}! Comanda e plasată.</h1>
-      <p className="mt-3 text-lg text-ciocolata-2">Număr comandă: <strong className="num">{c.nr}</strong></p>
-      <p className="mx-auto mt-4 max-w-md rounded-2xl bg-unt-l p-4 text-sm font-bold">Aceasta este o comandă demonstrativă. Nu s-a trimis nimic, nu s-a plătit nimic și nu va fi livrat nimic.</p>
+      <h1 className="h-display mt-6 text-[2rem] md:text-4xl">Mulțumim{c.nume ? `, ${c.nume}` : ""}! Rezervarea e trimisă.</h1>
+      <p className="mt-3 text-lg text-ciocolata-2">Număr rezervare: <strong className="num">{c.nr}</strong></p>
+      {c.ridicare && <p className="mt-2 text-lg">Te așteptăm în magazinul din {site.oras}: <strong className="first-letter:uppercase">{c.ridicare}</strong></p>}
+      <p className="mx-auto mt-4 max-w-md rounded-2xl bg-unt-l p-4 text-sm font-bold">Aceasta este o rezervare demonstrativă. Nu s-a trimis nimic și nu s-a plătit nimic.</p>
       <ul className="mx-auto mt-6 max-w-md space-y-1 text-left text-[15px]">
         {c.linii.map((l) => <li key={l.key} className="flex justify-between gap-3"><span>{l.qty} × {l.nume}</span><span className="num font-bold">{lei((l.pret ?? 0) * l.qty)}</span></li>)}
         <li className="flex justify-between border-t border-linie pt-2 text-lg font-extrabold"><span>Total</span><span className="num">{lei(c.total)}</span></li>
       </ul>
-      <div className="mt-8 flex flex-wrap justify-center gap-3"><Link href="/" className="btn btn-primary">Înapoi la magazin</Link><Link href="/cont/comenzi/" className="btn btn-soft">Comenzile mele</Link></div>
+      <div className="mt-8 flex flex-wrap justify-center gap-3"><Link href="/" className="btn btn-primary">Înapoi la magazin</Link><Link href="/cont/comenzi/" className="btn btn-soft">Rezervările mele</Link></div>
     </div>
   );
 }

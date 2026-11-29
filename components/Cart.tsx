@@ -1,9 +1,8 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { m } from "framer-motion";
-import { Gift, ShoppingBag, Trash2, Truck, Tag } from "lucide-react";
-import { cupoane, livrare } from "@/content/site";
+import { Gift, ShoppingBag, Trash2, Store, Tag } from "lucide-react";
+import { cupoane, livrare, site } from "@/content/site";
 import { useCartSums, useHydrated, useShop, useUI } from "@/lib/store";
 import { getProdus, lei, prodUrl, totaluri } from "@/lib/util";
 import { Photo } from "./Photo";
@@ -11,17 +10,13 @@ import { Qty } from "./BuyBox";
 import { Modal } from "./Modal";
 
 export function FreeShipBar({ dupa }: { dupa: number }) {
-  const lipsa = Math.max(0, livrare.pragGratuit - dupa);
-  const pct = Math.min(100, (dupa / livrare.pragGratuit) * 100);
+  void dupa;
   return (
     <div className="rounded-3xl bg-salvie-l p-4">
       <p className="flex items-center gap-2 text-sm font-bold" aria-live="polite">
-        <Truck className="h-5 w-5 shrink-0" aria-hidden="true" />
-        {lipsa > 0 ? <>Mai ai <strong className="num">{lei(lipsa)}</strong> până la livrarea gratuită.</> : <>Ai livrare gratuită. Bravo!</>}
+        <Store className="h-5 w-5 shrink-0" aria-hidden="true" />
+        Rezervi acum, ridici din magazinul nostru din {site.oras}. Plătești la ridicare.
       </p>
-      <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-white" role="progressbar" aria-label="Progres către livrarea gratuită" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)}>
-        <m.div className="h-full rounded-full bg-verde" initial={false} animate={{ width: `${pct}%` }} transition={{ type: "spring", stiffness: 120, damping: 20 }} />
-      </div>
     </div>
   );
 }
@@ -87,7 +82,7 @@ export function Summary({ metoda, children }: { metoda?: string; children?: Reac
       <div className="flex justify-between"><dt>Subtotal</dt><dd className="font-bold">{lei(subtotal)}</dd></div>
       {t.discount > 0 && <div className="flex justify-between text-verde"><dt>Reducere ({cupon})</dt><dd className="font-bold">−{lei(t.discount)}</dd></div>}
       {cadouri > 0 && <div className="flex justify-between"><dt>Ambalare cadou</dt><dd className="font-bold">{lei(cadouri)}</dd></div>}
-      <div className="flex justify-between"><dt>Livrare {metoda ? "" : <span className="text-muted">(de la)</span>}</dt><dd className="font-bold">{t.transport === 0 ? "Gratuită" : lei(t.transport)}</dd></div>
+      <div className="flex justify-between"><dt>Ridicare din magazin{metoda ? "" : ""}</dt><dd className="font-bold">Gratuită</dd></div>
       <div className="flex justify-between border-t-2 border-dashed border-linie pt-3 text-lg"><dt className="font-extrabold">Total</dt><dd className="font-extrabold">{lei(t.total)}</dd></div>
       {children}
     </dl>
@@ -121,7 +116,7 @@ export function CartDrawer() {
           <div className="sticky bottom-0 space-y-4 border-t border-linie bg-lapte px-5 py-4">
             <Summary />
             <div className="grid gap-2">
-              <Link href="/checkout/" onClick={close} className="btn btn-terra">Finalizează comanda</Link>
+              <Link href="/checkout/" onClick={close} className="btn btn-terra">Rezervă produsele</Link>
               <Link href="/cos/" onClick={close} className="btn btn-soft">Vezi coșul complet</Link>
             </div>
           </div>

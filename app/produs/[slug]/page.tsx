@@ -16,7 +16,7 @@ const ogImg = (slug: string) => (fs.existsSync(`public/og/${slug}.jpg`) ? `og/${
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const p = getProdus((await params).slug)!;
   const t = `${p.nume} — ${leiS(p.pret)}`;
-  const d = `${p.descriere.replace(/\s?\[[^\]]+\]/g, "")} Vârstă recomandată: ${p.varsta.length > 4 ? "toate vârstele" : getCat(p.cat).scurt.toLowerCase()}. Livrare în toată țara. Produs-exemplu, magazin demonstrativ.`.slice(0, 160);
+  const d = `${p.descriere.replace(/\s?\[[^\]]+\]/g, "")} Vârstă recomandată: ${p.varsta.length > 4 ? "toate vârstele" : getCat(p.cat).scurt.toLowerCase()}. Rezervi online, ridici din Tecuci. Produs-exemplu, magazin demonstrativ.`.slice(0, 160);
   return { title: t, description: d, alternates: { canonical: prodUrl(p).slice(1) }, openGraph: og(t, d, prodUrl(p).slice(1), ogImg(p.slug), p.nume) };
 }
 

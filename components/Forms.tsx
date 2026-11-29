@@ -37,8 +37,8 @@ export function LoginForm() {
       <label className="field" htmlFor="l-email"><span>E-mail</span><input id="l-email" type="email" className="input" autoComplete="off" /></label>
       <label className="field" htmlFor="l-parola"><span>Parolă</span><input id="l-parola" type="password" className="input" autoComplete="off" /></label>
       <button className="btn btn-primary w-full"><Lock className="h-5 w-5" aria-hidden="true" />Intră în cont</button>
-      {msg && <p className="rounded-2xl bg-unt-l p-3 text-sm font-bold" role="status">Contul este doar vizual în acest demo. <Link href="/cont/comenzi/" className="underline">Vezi un exemplu de „Comenzile mele”</Link>.</p>}
-      <p className="text-center text-sm font-semibold text-muted">Nu ai cont? Îl poți crea la prima comandă. <span className="tbd">exemplu</span></p>
+      {msg && <p className="rounded-2xl bg-unt-l p-3 text-sm font-bold" role="status">Contul este doar vizual în acest demo. <Link href="/cont/comenzi/" className="underline">Vezi un exemplu de „Rezervările mele”</Link>.</p>}
+      <p className="text-center text-sm font-semibold text-muted">Nu ai cont? Îl poți crea la prima rezervare. <span className="tbd">exemplu</span></p>
     </form>
   );
 }
@@ -49,8 +49,8 @@ export function Orders() {
       {comenziExemplu.map((c) => (
         <li key={c.nr} className="card flex flex-wrap items-center gap-4 p-5">
           <span className="grid h-12 w-12 place-items-center rounded-2xl bg-cer-l"><Package className="h-6 w-6" aria-hidden="true" /></span>
-          <span className="flex-1"><span className="block font-extrabold">Comanda {c.nr} <span className="tbd">exemplu</span></span><span className="text-sm text-muted">{c.data} · {c.produse} {c.produse === 1 ? "produs" : "produse"}</span></span>
-          <span className={`tag ${c.stare === "Livrată" ? "tag-nou" : "tag-bestseller"}`}>{c.stare}</span>
+          <span className="flex-1"><span className="block font-extrabold">Rezervarea {c.nr} <span className="tbd">exemplu</span></span><span className="text-sm text-muted">{c.data} · {c.produse} {c.produse === 1 ? "produs" : "produse"}</span></span>
+          <span className={`tag ${c.stare === "Ridicată" ? "tag-nou" : "tag-bestseller"}`}>{c.stare}</span>
           <span className="num font-extrabold">{lei(c.total)}</span>
         </li>
       ))}

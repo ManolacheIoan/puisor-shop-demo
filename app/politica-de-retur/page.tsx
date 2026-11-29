@@ -6,7 +6,7 @@ export default function Page() {
 <p>Vrei să returnezi ceva? Nicio problemă.</p>
 <h2>Termen</h2><p>Ai 14 zile calendaristice de la primirea coletului să ne anunți că vrei să returnezi un produs.</p>
 <h2>Condiții</h2><ul><li>produsul este nefolosit, nespălat și are etichetele;</li><li>din motive de igienă, jucăriile de dentiție desigilate nu se pot returna [de verificat];</li><li>cardurile cadou nu se pot returna după ce codul a fost folosit.</li></ul>
-<h2>Cum faci returul</h2><p>Ne scrii la comenzi@exemplu.ro cu numărul comenzii. Îți trimitem instrucțiunile și, dacă vrei, un curier [exemplu].</p>
+<h2>Cum faci returul</h2><p>Ne scrii la comenzi@exemplu.ro cu numărul rezervării sau treci direct pe la magazinul din Tecuci, cu bonul [exemplu].</p>
 <h2>Banii înapoi</h2><p>Returnăm contravaloarea produselor în cel mult 14 zile de la primirea returului. Costul transportului de retur este suportat de client [de verificat].</p>
   </Legal>);
 }

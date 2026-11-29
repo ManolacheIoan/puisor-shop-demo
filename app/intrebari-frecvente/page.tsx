@@ -4,7 +4,7 @@ import { ChevronDown } from "lucide-react";
 import { Crumbs } from "@/components/Crumbs";
 import { faq } from "@/content/site";
 import { og } from "@/lib/util";
-const t = "Întrebări frecvente", d = "Răspunsuri despre livrare, retur, mărimi și cadouri la Puișor (demo).";
+const t = "Întrebări frecvente", d = "Răspunsuri despre rezervare, retur, mărimi și cadouri la Puișor (demo).";
 export const metadata: Metadata = { title: t, description: d, alternates: { canonical: "intrebari-frecvente/" }, openGraph: og(t, d, "intrebari-frecvente/") };
 const tbd = (s: string) => s.includes("[exemplu]") ? <>{s.replace(" [exemplu]", "")} <span className="tbd">exemplu</span></> : s;
 export default function Page() {

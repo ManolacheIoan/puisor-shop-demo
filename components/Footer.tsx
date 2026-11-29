@@ -21,14 +21,14 @@ export function Footer() {
           <p className="flex items-center gap-2"><Chick className="h-12 w-12" /><span className="h-display text-3xl">Puișor</span></p>
           <p className="mt-3 max-w-xs font-semibold text-ciocolata-2">„{site.slogan}”</p>
           <ul className="mt-5 space-y-2 text-[15px] font-semibold">
-            <li className="flex items-center gap-2"><MapPin className="h-4 w-4" aria-hidden="true" />{site.oras} · livrare în toată țara <span className="tbd">exemplu</span></li>
+            <li className="flex items-center gap-2"><MapPin className="h-4 w-4" aria-hidden="true" />{site.adresa.replace(" [exemplu]", "")} <span className="tbd">exemplu</span></li>
             <li className="flex items-center gap-2"><Phone className="h-4 w-4" aria-hidden="true" />{site.telefon}</li>
             <li className="flex items-center gap-2"><Mail className="h-4 w-4" aria-hidden="true" />{site.email}</li>
             <li className="flex items-center gap-2"><AtSign className="h-4 w-4" aria-hidden="true" />{site.instagram}</li>
           </ul>
         </div>
         {col("Magazin", [...categorii.map((c) => [catUrl(c.slug), c.scurt] as [string, string]), ["/produse/?reduceri=1", "Reduceri"]])}
-        {col("Ajutor", [["/intrebari-frecvente/", "Întrebări frecvente"], ["/politica-de-retur/", "Politica de retur"], ["/contact/", "Contact"], ["/cont/comenzi/", "Comenzile mele"], ["/despre/", "Despre noi"]])}
+        {col("Ajutor", [["/intrebari-frecvente/", "Întrebări frecvente"], ["/politica-de-retur/", "Politica de retur"], ["/contact/", "Contact"], ["/cont/comenzi/", "Rezervările mele"], ["/despre/", "Despre noi"]])}
         {col("Legal", [["/termeni-si-conditii/", "Termeni și condiții"], ["/confidentialitate/", "Confidențialitate"], ["/cookies/", "Cookies"]])}
       </div>
       <div className="wrap mt-10 flex flex-col gap-4 border-t border-linie pt-6 text-sm font-semibold text-ciocolata-2 md:flex-row md:items-center md:justify-between">
