@@ -100,8 +100,9 @@ export function ProductInfo({ p }: { p: Produs }) {
       </div>
       <Price p={p} big />
       <p className="text-lg text-ciocolata-2"><Txt>{p.descriere}</Txt></p>
-      <BuyBox p={p} onSizeGuide={p.marimi ? () => setGuide(true) : undefined} />
-      <FavButton slug={p.slug} nume={p.nume} label className="h-12 rounded-full border-2 border-linie bg-white px-5 hover:border-ciocolata" />
+      <BuyBox p={p} onSizeGuide={p.marimi ? () => setGuide(true) : undefined}>
+        <FavButton slug={p.slug} nume={p.nume} label className="h-12 rounded-full border-2 border-linie bg-white px-5 hover:border-ciocolata" />
+      </BuyBox>
       <ul className="grid gap-2 rounded-3xl bg-white p-4 text-sm font-bold shadow-[var(--shadow-moale)] sm:grid-cols-3">
         <li className="flex items-center gap-2"><Store className="h-5 w-5 text-terra" aria-hidden="true" />Ridici din Tecuci</li>
         <li className="flex items-center gap-2"><RotateCcw className="h-5 w-5 text-terra" aria-hidden="true" />Retur în 14 zile</li>

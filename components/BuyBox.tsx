@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { Minus, Plus, ShoppingBag, Gift, Ruler, Check } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Minus, Plus, ShoppingBag, Gift, Ruler, Check, Store } from "lucide-react";
 import type { Produs } from "@/content/products";
 import { livrare } from "@/content/site";
 import { useShop, useUI } from "@/lib/store";
@@ -18,7 +19,7 @@ export function Qty({ value, onChange, label }: { value: number; onChange: (n: n
 }
 
 /** Alegere mărime/culoare, cantitate, ambalare cadou, adaugă în coș. Folosit pe pagina produsului și în vizualizarea rapidă. */
-export function BuyBox({ p, compact = false, onSizeGuide, onAdded }: { p: Produs; compact?: boolean; onSizeGuide?: () => void; onAdded?: () => void }) {
+export function BuyBox({ p, compact = false, onSizeGuide, onAdded, children }: { p: Produs; compact?: boolean; onSizeGuide?: () => void; onAdded?: () => void; children?: React.ReactNode }) {
   const [marime, setMarime] = useState<string | undefined>(p.marimi?.length === 1 ? p.marimi[0] : undefined);
   const [culoare, setCuloare] = useState<string | undefined>(p.culori?.[0]?.nume);
   const [qty, setQty] = useState(1);
@@ -29,8 +30,15 @@ export function BuyBox({ p, compact = false, onSizeGuide, onAdded }: { p: Produs
   const adauga = useShop((s) => s.adauga);
   const { ping, setDrawer } = useUI();
 
+  const router = useRouter();
+  const valid = () => { if (p.marimi && !marime) { setErr(true); document.getElementById(`m-${p.slug}`)?.focus(); return false; } return true; };
+  const reserve = () => {
+    if (!valid()) return;
+    adauga({ slug: p.slug, qty, marime, culoare, cadou, mesaj: cadou && mesaj.trim() ? mesaj.trim() : undefined });
+    router.push("/checkout/");
+  };
   const add = () => {
-    if (p.marimi && !marime) { setErr(true); document.getElementById(`m-${p.slug}`)?.focus(); return; }
+    if (!valid()) return;
     adauga({ slug: p.slug, qty, marime, culoare, cadou, mesaj: cadou && mesaj.trim() ? mesaj.trim() : undefined });
     ping(`${p.nume} a fost adăugat în coș`);
     setOk(true); setTimeout(() => setOk(false), 1800);
@@ -89,6 +97,12 @@ export function BuyBox({ p, compact = false, onSizeGuide, onAdded }: { p: Produs
           {ok ? "Adăugat în coș" : `Adaugă în coș · ${leiS(p.pret * qty + (cadou ? livrare.ambalareCadou * qty : 0))}`}
         </button>
       </div>
+      {!compact && (
+        <div className="flex flex-wrap items-center gap-3">
+          <button type="button" onClick={reserve} className="btn btn-primary flex-1 min-w-48"><Store className="h-5 w-5" aria-hidden="true" />Rezervă acum, ridici din Tecuci</button>
+          {children}
+        </div>
+      )}
       {compact && <Link href={`/produs/${p.slug}/`} className="inline-block text-sm font-extrabold underline decoration-piersica decoration-2 underline-offset-4">Vezi toate detaliile produsului</Link>}
     </div>
   );
